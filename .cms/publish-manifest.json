@@ -2,7 +2,9 @@
   "siteId": "otsumami-nikki",
   "managedPaths": [
     "blog/テストタイトル.html",
+    "blog/テストタイトル②-1.html",
     "data/posts/2026-11-30-テストタイトル.md",
+    "data/posts/2026-12-01-テストタイトル②-1.md",
     "data/posts/posts-index.json",
     "data/works/works-canonical.json",
     "data/works/works-index.json",
@@ -15,5 +17,5 @@
     "works/テストタイトル③.html",
     "works/テストタイトル④.html"
   ],
-  "updatedAt": "2026-11-30T23:26:42.797Z"
+  "updatedAt": "2026-11-30T23:27:45.354Z"
 }
