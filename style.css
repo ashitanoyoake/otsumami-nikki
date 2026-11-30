@@ -215,6 +215,7 @@ main {
 }
 
 .home-section .section-link {
+  margin-top: 0.9rem;
   text-align: center;
 }
 
@@ -443,6 +444,10 @@ main {
   background-color: transparent;
   min-height: 0;
   padding: 0.25rem 0.6rem;
+}
+
+.home-characters .character-card-name {
+  margin-bottom: 0;
 }
 
 .character-switcher {
@@ -699,6 +704,10 @@ main {
   margin-bottom: 0.2rem;
 }
 
+.home-line-stamps .stamp-card-name {
+  margin-bottom: 0;
+}
+
 .stamp-card-name {
   margin: 0 0 0.45rem;
   font-size: 0.95rem;
@@ -888,19 +897,19 @@ main {
 
 .home-block-intro {
   text-align: center;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1rem;
 }
 
 .home-block-intro .guide-icon-image,
 .home-block-intro .guide-icon-placeholder {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.7rem;
 }
 
 .home-block-intro .section-heading {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0;
 }
 
-.home-block-intro .section-lead {
+.home-contact .home-block-intro {
   margin-bottom: 0;
 }
 

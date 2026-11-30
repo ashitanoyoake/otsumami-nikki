@@ -2,7 +2,7 @@
  * 登場人物データ（data/characters.json）をホームと登場人物ページで共用する。
  */
 (function () {
-  const DATA_URL = new URL("data/characters.json", window.location.href).href;
+  const DATA_URL = new URL("data/characters.json?v=2", window.location.href).href;
   const HOME_LIMIT = 2;
   const switcherRoot = document.querySelector("[data-character-switcher]");
   const homeRoot = document.querySelector("[data-home-characters]");
@@ -146,17 +146,6 @@
 
       article.appendChild(image);
       article.appendChild(name);
-
-      if (character.bio.length) {
-        const text = document.createElement("div");
-        text.className = "character-card-text";
-        character.bio.forEach(function (line) {
-          const p = document.createElement("p");
-          p.textContent = line;
-          text.appendChild(p);
-        });
-        article.appendChild(text);
-      }
 
       item.appendChild(article);
       listEl.appendChild(item);
