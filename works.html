@@ -3,28 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>イラスト | おつまみ日記！</title>
+  <title>お仕事 | おつまみ日記！</title>
   <link rel="icon" href="images/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=24">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
   <header class="site-header">
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
     <a href="index.html" class="site-logo">
       <img src="images/logo.png" alt="" class="site-logo-image" width="48" height="48">
       <span>おつまみ日記！</span>
     </a>
-    <nav aria-label="メインナビゲーション">
+    <nav id="site-nav" aria-label="メインナビゲーション">
       <ul>
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="instagram.html">インスタグラム</a></li>
-        <li><a href="works.html" class="nav-current">イラスト</a></li>
-        <li><a href="blog.html">ブログ</a></li>
-        <li><a href="contact.html">お問い合わせ</a></li>
+        <li>
+          <a href="index.html">
+            <img src="images/logo.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ホーム</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="characters.html">
+            <img src="images/profile.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">登場人物</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="instagram.html">
+            <img src="images/instagram.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">絵日記</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="blog.html">
+            <img src="images/blog.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ブログ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="works.html" class="nav-current">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">お仕事</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="line-stamps.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">LINEスタンプ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="sns.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">SNS</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="contact.html">
+            <img src="images/contact.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">お問い合わせ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </header>
@@ -32,14 +87,14 @@
   <main class="content-inner page-main">
     <header class="page-header">
       <div class="page-deco">
-        <div class="placeholder deco-placeholder">イラスト予定</div>
+        <div class="placeholder deco-placeholder">お仕事予定</div>
       </div>
-      <h1 class="page-title">イラスト</h1>
+      <h1 class="page-title">お仕事</h1>
       <p class="page-lead">仕事や日々の中で描いたイラストをご紹介します。</p>
     </header>
 
     <div data-works-list-root>
-      <nav class="works-categories" aria-label="イラストカテゴリー" hidden>
+      <nav class="works-categories" aria-label="お仕事カテゴリー" hidden>
         <ul class="works-category-list"></ul>
       </nav>
       <div class="works-entries" hidden></div>
@@ -54,6 +109,7 @@
 
   <script src="js/cms-lists-common.js"></script>
   <script src="js/works-categories.js"></script>
-  <script src="js/works-list.js?v=3"></script>
+  <script src="js/works-list.js?v=4"></script>
+  <script src="js/site-nav.js?v=1"></script>
 </body>
 </html>

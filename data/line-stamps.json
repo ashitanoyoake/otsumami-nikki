@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "tsumami-nichijo",
+      "name": "ツマミな日常",
+      "description": "日常にツマミとダンヌとベーコンを…。",
+      "image": "images/line-stamps/tsumami-nichijo.png",
+      "url": "https://store.line.me/stickershop/product/31192816/ja",
+      "order": 1,
+      "published": true
+    },
+    {
+      "id": "yoku-shaberu-bacon",
+      "name": "よく喋るベーコン",
+      "description": "よく喋るベーコンです。ベーコンは好きですか？",
+      "image": "images/line-stamps/yoku-shaberu-bacon.png",
+      "url": "https://store.line.me/stickershop/product/33204801/ja",
+      "order": 2,
+      "published": true
+    }
+  ]
+}

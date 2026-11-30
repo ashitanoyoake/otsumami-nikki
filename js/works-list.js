@@ -1,5 +1,5 @@
 /**
- * お仕事実績一覧（ユーザー向け表示名は「イラスト」）
+ * お仕事実績一覧（ユーザー向け表示名は「お仕事」）
  * data/works/works-index.json を読み込んで表示する。
  */
 (function () {
@@ -10,7 +10,7 @@
     return;
   }
 
-  const EMPTY_MESSAGE = "現在公開中のイラストはありません。";
+  const EMPTY_MESSAGE = "現在公開中のお仕事はありません。";
   const LOADING_MESSAGE = "読み込み中...";
   const ALL_FILTER =
     window.WorksCategories && window.WorksCategories.ALL_WORKS_FILTER

@@ -9,22 +9,77 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=24">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="home-page-body">
 
   <header class="site-header">
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
     <a href="index.html" class="site-logo">
       <img src="images/logo.png" alt="" class="site-logo-image" width="48" height="48">
       <span>おつまみ日記！</span>
     </a>
-    <nav aria-label="メインナビゲーション">
+    <nav id="site-nav" aria-label="メインナビゲーション">
       <ul>
-        <li><a href="index.html" class="nav-current">ホーム</a></li>
-        <li><a href="instagram.html">インスタグラム</a></li>
-        <li><a href="works.html">イラスト</a></li>
-        <li><a href="blog.html">ブログ</a></li>
-        <li><a href="contact.html">お問い合わせ</a></li>
+        <li>
+          <a href="index.html" class="nav-current">
+            <img src="images/logo.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ホーム</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="characters.html">
+            <img src="images/profile.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">登場人物</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="instagram.html">
+            <img src="images/instagram.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">絵日記</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="blog.html">
+            <img src="images/blog.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ブログ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="works.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">お仕事</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="line-stamps.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">LINEスタンプ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="sns.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">SNS</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="contact.html">
+            <img src="images/contact.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">お問い合わせ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </header>
@@ -37,28 +92,36 @@
       </figure>
     </section>
 
-    <section id="profile" class="home-profile-detail" aria-label="プロフィール">
-      <div class="profile-intro home-profile-frame">
-        <img src="images/profile.png" alt="プロフィール画像" class="profile-image" width="160" height="160">
-        <p class="profile-name">ツマミ／TSUMAMI</p>
-        <div class="profile-text">
-          <p>イラストを描いたり、好きなものを楽しんだり。</p>
-          <p>日々のあれこれをマイペースに記録しています。</p>
-        </div>
-        <p class="profile-sns-lead">SNSもやってます！</p>
-        <ul class="profile-sns" aria-label="ツマミのSNS">
-          <li><a href="https://www.instagram.com/tsumami_life/">Instagram</a></li>
-          <li><a href="https://www.threads.net/@tsumami_life">Threads</a></li>
-        </ul>
-      </div>
-    </section>
-
     <div class="home-sections" aria-label="コンテンツ">
 
-      <section class="home-section home-instagram" aria-label="インスタグラム">
+      <section class="home-section home-characters home-section-panel" aria-label="登場人物">
+        <div class="home-block-intro">
+          <h2 class="section-heading">登場人物</h2>
+        </div>
+        <ul class="character-card-list" data-home-characters>
+          <li>
+            <article class="character-card">
+              <img src="images/characters/tsumami.png" alt="ツマミ／TSUMAMIのイラスト" class="character-card-image" width="160" height="160">
+              <p class="character-card-name">ツマミ／TSUMAMI</p>
+              <div class="character-card-text">
+                <p>イラストを描いたり、好きなものを楽しんだり。</p>
+                <p>日々のあれこれをマイペースに記録しています。</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="character-card character-card-placeholder" aria-label="登場人物（準備中）">
+              <div class="placeholder character-card-image">準備中</div>
+            </article>
+          </li>
+        </ul>
+        <p class="section-link"><a href="characters.html">もっと見る →</a></p>
+      </section>
+
+      <section class="home-section home-instagram home-section-panel" aria-label="絵日記">
         <div class="home-block-intro">
           <img src="images/instagram.png" alt="" class="guide-icon-image guide-icon-image-instagram" width="96" height="96">
-          <h2 class="section-heading">インスタグラム</h2>
+          <h2 class="section-heading">絵日記</h2>
           <p class="section-lead">いろいろな日常を記録中 (・ω・)つ⊹₊˚✧･</p>
         </div>
         <div data-instagram-gallery data-instagram-limit="3">
@@ -68,10 +131,22 @@
         <p class="section-link"><a href="instagram.html">もっと見る →</a></p>
       </section>
 
-      <section class="home-section home-works" aria-label="イラスト">
+      <section class="home-section home-latest-blog home-section-panel" aria-label="ブログ">
         <div class="home-block-intro">
-          <div class="placeholder guide-icon-placeholder">イラスト予定</div>
-          <h2 class="section-heading">イラスト</h2>
+          <img src="images/blog.png" alt="" class="guide-icon-image guide-icon-image-blog" width="96" height="96">
+          <h2 class="section-heading">ブログ</h2>
+          <p class="section-lead home-blog-lead">このブログでしか読めない特別な日常を記録中…</p>
+        </div>
+        <div class="home-blog-entries" data-home-blog-root>
+          <p class="home-list-message">読み込み中...</p>
+        </div>
+        <p class="section-link"><a href="blog.html">もっと見る →</a></p>
+      </section>
+
+      <section class="home-section home-works home-section-panel" aria-label="お仕事">
+        <div class="home-block-intro">
+          <div class="placeholder guide-icon-placeholder">お仕事予定</div>
+          <h2 class="section-heading">お仕事</h2>
           <p class="section-lead">仕事や日々の中で描いたイラストをご紹介します。</p>
         </div>
         <div class="home-works-list" data-home-works-root>
@@ -80,16 +155,60 @@
         <p class="section-link"><a href="works.html">もっと見る →</a></p>
       </section>
 
-      <section class="home-section home-latest-blog" aria-label="ブログ">
+      <section class="home-section home-line-stamps home-section-panel" aria-label="LINEスタンプ" data-home-line-stamps>
         <div class="home-block-intro">
-          <img src="images/blog.png" alt="" class="guide-icon-image guide-icon-image-blog" width="96" height="96">
-          <h2 class="section-heading">ブログ</h2>
-          <p class="section-lead">日々感じたことや、好きなもののことなどを雑多に綴っています。</p>
+          <div class="placeholder guide-icon-placeholder">準備中</div>
+          <h2 class="section-heading">LINEスタンプ</h2>
+          <p class="section-lead">日常のトークに使えるLINEスタンプをご紹介します。</p>
         </div>
-        <div class="home-blog-entries" data-home-blog-root>
-          <p class="home-list-message">読み込み中...</p>
+        <p class="home-list-message" data-home-line-stamps-message hidden></p>
+        <ul class="stamp-card-list home-stamp-card-list" data-home-line-stamps-list>
+          <li>
+            <article class="stamp-card">
+              <div class="stamp-card-media">
+                <img src="images/line-stamps/tsumami-nichijo.png" alt="ツマミな日常" class="stamp-card-image" width="660" height="350">
+              </div>
+              <h2 class="stamp-card-name">ツマミな日常</h2>
+            </article>
+          </li>
+          <li>
+            <article class="stamp-card">
+              <div class="stamp-card-media">
+                <img src="images/line-stamps/yoku-shaberu-bacon.png" alt="よく喋るベーコン" class="stamp-card-image" width="660" height="350">
+              </div>
+              <h2 class="stamp-card-name">よく喋るベーコン</h2>
+            </article>
+          </li>
+        </ul>
+        <p class="section-link"><a href="line-stamps.html">もっと見る →</a></p>
+      </section>
+
+      <section class="home-section home-sns home-section-panel" aria-label="SNS">
+        <div class="home-block-intro">
+          <div class="placeholder guide-icon-placeholder">準備中</div>
+          <h2 class="section-heading">SNS</h2>
+          <p class="section-lead">SNSでも日々のあれこれを発信しています。</p>
         </div>
-        <p class="section-link"><a href="blog.html">もっと見る →</a></p>
+        <ul class="home-sns-services">
+          <li>
+            <span class="placeholder home-sns-service-icon">準備中</span>
+            <span class="home-sns-service-name">Instagram</span>
+          </li>
+          <li>
+            <span class="placeholder home-sns-service-icon">準備中</span>
+            <span class="home-sns-service-name">Threads</span>
+          </li>
+        </ul>
+        <p class="section-link"><a href="sns.html">もっと見る →</a></p>
+      </section>
+
+      <section class="home-section home-contact home-section-panel" aria-label="お問い合わせ">
+        <div class="home-block-intro">
+          <img src="images/contact.png" alt="" class="guide-icon-image" width="64" height="64">
+          <h2 class="section-heading">お問い合わせ</h2>
+          <p class="section-lead">お仕事のご依頼やご相談など、お気軽にお問い合わせください。</p>
+        </div>
+        <p class="section-link"><a href="contact.html">もっと見る →</a></p>
       </section>
 
     </div>
@@ -101,7 +220,7 @@
     <p class="footer-copy">© 2026 おつまみ日記！</p>
   </footer>
 
-  <div class="instagram-modal" role="dialog" aria-modal="true" aria-label="インスタグラム投稿の拡大表示" hidden>
+  <div class="instagram-modal" role="dialog" aria-modal="true" aria-label="絵日記投稿の拡大表示" hidden>
     <div class="instagram-modal-inner">
       <button type="button" class="instagram-modal-prev" aria-label="前の画像" hidden>←</button>
       <button type="button" class="instagram-modal-next" aria-label="次の画像" hidden>→</button>
@@ -121,6 +240,9 @@
   <script src="js/cms-lists-common.js"></script>
   <script src="js/blog-list.js"></script>
   <script src="js/works-list.js"></script>
-  <script src="js/instagram-gallery.js"></script>
+  <script src="js/instagram-gallery.js?v=8"></script>
+  <script src="js/site-nav.js?v=1"></script>
+  <script src="js/characters.js?v=3"></script>
+  <script src="js/line-stamps.js?v=1"></script>
 </body>
 </html>

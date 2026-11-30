@@ -106,8 +106,12 @@ function runOtsumamiWorksListCases() {
   assert(unusedOnlyVisible.length === 0, "O unused canonical stays hidden when no works");
   assert(worksCategoryNavLabels(unusedOnlyVisible).join("/") === "すべて", "O unused-only canonical still shows すべて only");
 
-  const emptyMessage = "現在公開中のイラストはありません。";
-  assert(emptyMessage === "現在公開中のイラストはありません。", "P empty message stays the same");
+  const emptyMessage = "現在公開中のお仕事はありません。";
+  assert(emptyMessage === "現在公開中のお仕事はありません。", "P empty message stays the same");
+  assert(
+    fs.readFileSync(path.join(__dirname, "works-list.js"), "utf8").includes(emptyMessage),
+    "P empty message in works-list.js matches お仕事",
+  );
   const worksListJs = fs.readFileSync(path.join(__dirname, "works-list.js"), "utf8");
   assert(
     /works\.length === 0[\s\S]*renderCategoryNav\(categoryNavEl, listEl, categoryListEl, visibleCategories\(\[\]/.test(

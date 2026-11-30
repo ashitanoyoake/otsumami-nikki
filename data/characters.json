@@ -1,0 +1,57 @@
+{
+  "comingSoon": {
+    "visible": true,
+    "label": "Coming Soon…",
+    "mark": "?"
+  },
+  "characters": [
+    {
+      "id": "tsumami",
+      "name": "ツマミ／TSUMAMI",
+      "bio": [
+        "イラストを描いたり、好きなものを楽しんだり。",
+        "日々のあれこれをマイペースに記録しています。"
+      ],
+      "image": "images/characters/tsumami.png",
+      "thumbnail": "images/characters/tsumami.png",
+      "order": 1,
+      "showOnHome": true
+    },
+    {
+      "id": "dannu",
+      "name": "ダンヌ",
+      "bio": [],
+      "image": "images/characters/dannu.png",
+      "thumbnail": "images/characters/dannu.png",
+      "order": 2,
+      "showOnHome": true
+    },
+    {
+      "id": "dannu-mother",
+      "name": "ダンヌ母",
+      "bio": [],
+      "image": "images/characters/dannu-mother.png",
+      "thumbnail": "images/characters/dannu-mother.png",
+      "order": 3,
+      "showOnHome": false
+    },
+    {
+      "id": "tsumami-sister",
+      "name": "ツマミ姉",
+      "bio": [],
+      "image": "images/characters/tsumami-sister.png",
+      "thumbnail": "images/characters/tsumami-sister.png",
+      "order": 4,
+      "showOnHome": false
+    },
+    {
+      "id": "tsumami-mother",
+      "name": "ツマミ母",
+      "bio": [],
+      "image": "images/characters/tsumami-mother.png",
+      "thumbnail": "images/characters/tsumami-mother.png",
+      "order": 5,
+      "showOnHome": false
+    }
+  ]
+}

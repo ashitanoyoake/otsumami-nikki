@@ -3,28 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>インスタグラム | おつまみ日記！</title>
+  <title>絵日記 | おつまみ日記！</title>
   <link rel="icon" href="images/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=24">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
   <header class="site-header">
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
     <a href="index.html" class="site-logo">
       <img src="images/logo.png" alt="" class="site-logo-image" width="48" height="48">
       <span>おつまみ日記！</span>
     </a>
-    <nav aria-label="メインナビゲーション">
+    <nav id="site-nav" aria-label="メインナビゲーション">
       <ul>
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="instagram.html" class="nav-current">インスタグラム</a></li>
-        <li><a href="works.html">イラスト</a></li>
-        <li><a href="blog.html">ブログ</a></li>
-        <li><a href="contact.html">お問い合わせ</a></li>
+        <li>
+          <a href="index.html">
+            <img src="images/logo.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ホーム</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="characters.html">
+            <img src="images/profile.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">登場人物</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="instagram.html" class="nav-current">
+            <img src="images/instagram.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">絵日記</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="blog.html">
+            <img src="images/blog.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ブログ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="works.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">お仕事</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="line-stamps.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">LINEスタンプ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="sns.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">SNS</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="contact.html">
+            <img src="images/contact.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">お問い合わせ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </header>
@@ -34,7 +89,7 @@
       <div class="page-deco">
         <img src="images/instagram.png" alt="" class="page-deco-image" width="160" height="160">
       </div>
-      <h1 class="page-title">インスタグラム</h1>
+      <h1 class="page-title">絵日記</h1>
       <p class="page-lead">いろいろな日常を記録中 (・ω・)つ⊹₊˚✧･</p>
       <p class="instagram-account-link">
         <a href="https://www.instagram.com/tsumami_life/" target="_blank" rel="noopener noreferrer">Instagram アカウントを見る →</a>
@@ -42,7 +97,7 @@
     </header>
 
     <div data-instagram-gallery data-instagram-limit="12">
-      <nav class="instagram-categories" aria-label="インスタグラムカテゴリー" hidden>
+      <nav class="instagram-categories" aria-label="絵日記カテゴリー" hidden>
         <ul class="instagram-category-list"></ul>
       </nav>
       <div class="gallery gallery-instagram instagram-gallery" hidden></div>
@@ -58,7 +113,7 @@
     <p class="footer-copy">© 2026 おつまみ日記！</p>
   </footer>
 
-  <div class="instagram-modal" role="dialog" aria-modal="true" aria-label="インスタグラム投稿の拡大表示" hidden>
+  <div class="instagram-modal" role="dialog" aria-modal="true" aria-label="絵日記投稿の拡大表示" hidden>
     <div class="instagram-modal-inner">
       <button type="button" class="instagram-modal-prev" aria-label="前の画像" hidden>←</button>
       <button type="button" class="instagram-modal-next" aria-label="次の画像" hidden>→</button>
@@ -76,6 +131,7 @@
   </div>
 
   <script src="js/instagram-classifications.js?v=4"></script>
-  <script src="js/instagram-gallery.js?v=7"></script>
+  <script src="js/instagram-gallery.js?v=8"></script>
+  <script src="js/site-nav.js?v=1"></script>
 </body>
 </html>

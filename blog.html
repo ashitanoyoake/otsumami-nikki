@@ -9,22 +9,77 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=24">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
   <header class="site-header">
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
     <a href="index.html" class="site-logo">
       <img src="images/logo.png" alt="" class="site-logo-image" width="48" height="48">
       <span>おつまみ日記！</span>
     </a>
-    <nav aria-label="メインナビゲーション">
+    <nav id="site-nav" aria-label="メインナビゲーション">
       <ul>
-        <li><a href="index.html">ホーム</a></li>
-        <li><a href="instagram.html">インスタグラム</a></li>
-        <li><a href="works.html">イラスト</a></li>
-        <li><a href="blog.html" class="nav-current">ブログ</a></li>
-        <li><a href="contact.html">お問い合わせ</a></li>
+        <li>
+          <a href="index.html">
+            <img src="images/logo.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ホーム</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="characters.html">
+            <img src="images/profile.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">登場人物</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="instagram.html">
+            <img src="images/instagram.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">絵日記</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="blog.html" class="nav-current">
+            <img src="images/blog.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">ブログ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="works.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">お仕事</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="line-stamps.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">LINEスタンプ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="sns.html">
+            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <span class="nav-item-label">SNS</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="contact.html">
+            <img src="images/contact.png" alt="" class="nav-item-icon" width="36" height="36">
+            <span class="nav-item-label">お問い合わせ</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </header>
@@ -35,7 +90,7 @@
         <img src="images/blog.png" alt="" class="page-deco-image" width="160" height="160">
       </div>
       <h1 class="page-title">ブログ</h1>
-      <p class="page-lead">日々感じたことや、好きなもののことなどを雑多に綴っています。</p>
+      <p class="page-lead home-blog-lead">このブログでしか読めない特別な日常を記録中…</p>
     </header>
 
     <div data-blog-list-root>
@@ -58,5 +113,6 @@
   <script src="js/cms-lists-common.js"></script>
   <script src="js/blog-categories.js"></script>
   <script src="js/blog-list.js"></script>
+  <script src="js/site-nav.js?v=1"></script>
 </body>
 </html>
