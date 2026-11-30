@@ -12,10 +12,7 @@
 
   const EMPTY_MESSAGE = "現在公開中のお仕事はありません。";
   const LOADING_MESSAGE = "読み込み中...";
-  const ALL_FILTER =
-    window.WorksCategories && window.WorksCategories.ALL_WORKS_FILTER
-      ? window.WorksCategories.ALL_WORKS_FILTER
-      : "all";
+  const HOME_LIMIT = 3;
 
   /**
    * @param {HTMLElement} messageEl
@@ -43,6 +40,39 @@
   }
 
   /**
+   * @param {HTMLElement} figure
+   * @param {string | null} imageSrc
+   * @param {string} imageClass
+   */
+  function fillWorkThumb(figure, imageSrc, imageClass) {
+    /**
+     * @returns {void}
+     */
+    function showPlaceholder() {
+      figure.classList.add("is-empty");
+      figure.replaceChildren();
+      const placeholder = document.createElement("span");
+      placeholder.className = "works-thumb-placeholder";
+      placeholder.textContent = "画像なし";
+      figure.appendChild(placeholder);
+    }
+
+    if (!imageSrc) {
+      showPlaceholder();
+      return;
+    }
+
+    const img = document.createElement("img");
+    img.className = imageClass;
+    img.src = imageSrc;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", showPlaceholder, { once: true });
+    figure.appendChild(img);
+  }
+
+  /**
    * @param {NonNullable<ReturnType<typeof window.CmsLists.parseWorksIndex>>[number]} work
    * @returns {HTMLElement}
    */
@@ -54,45 +84,20 @@
       article.dataset.slug = work.slug;
     }
 
-    if (work.category) {
-      article.dataset.category = work.category;
-    }
-
     const link = document.createElement("a");
     link.className = "works-entry-link";
     link.href = work.href;
 
     const figure = document.createElement("figure");
     figure.className = "works-entry-thumb";
-
-    if (work.imageSrc) {
-      const img = document.createElement("img");
-      img.className = "works-entry-image";
-      img.src = work.imageSrc;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      figure.appendChild(img);
-    }
-
+    fillWorkThumb(figure, work.imageSrc, "works-entry-image");
     link.appendChild(figure);
-
-    const info = document.createElement("div");
-    info.className = "works-entry-info";
-
-    if (work.category) {
-      const category = document.createElement("span");
-      category.className = "works-entry-category";
-      category.textContent = work.category;
-      info.appendChild(category);
-    }
 
     const title = document.createElement("h2");
     title.className = "works-entry-title";
     title.textContent = work.title;
-    info.appendChild(title);
+    link.appendChild(title);
 
-    link.appendChild(info);
     article.appendChild(link);
     return article;
   }
@@ -108,190 +113,15 @@
 
     const figure = document.createElement("figure");
     figure.className = "home-works-thumb";
-
-    if (work.imageSrc) {
-      const img = document.createElement("img");
-      img.src = work.imageSrc;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      figure.appendChild(img);
-    }
-
+    fillWorkThumb(figure, work.imageSrc, "home-works-image");
     link.appendChild(figure);
 
-    if (work.category) {
-      const category = document.createElement("span");
-      category.className = "home-works-category";
-      category.textContent = work.category;
-      link.appendChild(category);
-    }
-
     const title = document.createElement("h3");
+    title.className = "home-works-title";
     title.textContent = work.title;
     link.appendChild(title);
 
     return link;
-  }
-
-  /**
-   * @param {NonNullable<ReturnType<typeof window.CmsLists.parseWorksIndex>>} works
-   * @param {string[] | null} canonicalNames
-   * @returns {string[]}
-   */
-  function visibleCategories(works, canonicalNames) {
-    const usedNames = works.map((work) => work.category);
-
-    if (window.WorksCategories) {
-      return window.WorksCategories.resolveVisibleWorksCategories(canonicalNames, usedNames);
-    }
-
-    const seen = new Set();
-    /** @type {string[]} */
-    const categories = [];
-
-    usedNames.forEach((name) => {
-      if (!name || seen.has(name)) {
-        return;
-      }
-
-      seen.add(name);
-      categories.push(name);
-    });
-
-    return categories;
-  }
-
-  /**
-   * @param {string} search
-   * @param {string[]} categories
-   * @returns {string}
-   */
-  function filterFromSearch(search, categories) {
-    if (window.WorksCategories) {
-      return window.WorksCategories.resolveActiveWorksListFilter(
-        categories,
-        window.WorksCategories.readWorksListCategoryFilter(search),
-      );
-    }
-
-    return ALL_FILTER;
-  }
-
-  /**
-   * @param {string} filter
-   * @returns {string}
-   */
-  function urlForFilter(filter) {
-    const pathname = window.location.pathname || "/works.html";
-
-    if (window.WorksCategories) {
-      return window.WorksCategories.buildWorksListUrl(pathname, filter);
-    }
-
-    return pathname;
-  }
-
-  /**
-   * @param {HTMLElement} listEl
-   * @param {string} filter
-   */
-  function applyListFilter(listEl, filter) {
-    listEl.querySelectorAll(".works-entry").forEach((article) => {
-      const category = article instanceof HTMLElement ? article.dataset.category || "" : "";
-      article.hidden = !(filter === ALL_FILTER || category === filter);
-    });
-  }
-
-  /**
-   * @param {HTMLElement} categoryListEl
-   * @param {string} filter
-   */
-  function syncCategoryButtons(categoryListEl, filter) {
-    categoryListEl.querySelectorAll(".works-category-link").forEach((button) => {
-      const isCurrent = button.getAttribute("data-filter") === filter;
-      button.classList.toggle("is-current", isCurrent);
-      button.setAttribute("aria-pressed", isCurrent ? "true" : "false");
-    });
-  }
-
-  /**
-   * @param {HTMLElement} navEl
-   * @param {HTMLElement} listEl
-   * @param {HTMLElement} categoryListEl
-   * @param {string[]} categories
-   */
-  function renderCategoryNav(navEl, listEl, categoryListEl, categories) {
-    const showNav = window.WorksCategories
-      ? window.WorksCategories.shouldShowWorksCategoryNav(categories)
-      : true;
-
-    if (!showNav) {
-      navEl.hidden = true;
-      categoryListEl.innerHTML = "";
-      return;
-    }
-
-    categoryListEl.innerHTML = "";
-
-    const allItem = document.createElement("li");
-    const allButton = document.createElement("button");
-    allButton.type = "button";
-    allButton.className = "works-category-link";
-    allButton.dataset.filter = ALL_FILTER;
-    allButton.textContent = "すべて";
-    allItem.appendChild(allButton);
-    categoryListEl.appendChild(allItem);
-
-    categories.forEach((category) => {
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "works-category-link";
-      button.dataset.filter = category;
-      button.textContent = category;
-      item.appendChild(button);
-      categoryListEl.appendChild(item);
-    });
-
-    /**
-     * @param {string} filter
-     * @param {{ updateHistory?: boolean, replace?: boolean }} [options]
-     */
-    function applyFilter(filter, options) {
-      const nextOptions = options || {};
-      syncCategoryButtons(categoryListEl, filter);
-      applyListFilter(listEl, filter);
-
-      if (nextOptions.updateHistory) {
-        const nextUrl = urlForFilter(filter);
-        const currentUrl = `${window.location.pathname}${window.location.search}`;
-
-        if (nextOptions.replace) {
-          window.history.replaceState({ category: filter }, "", nextUrl);
-        } else if (nextUrl !== currentUrl) {
-          window.history.pushState({ category: filter }, "", nextUrl);
-        }
-      }
-    }
-
-    categoryListEl.querySelectorAll(".works-category-link").forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.getAttribute("data-filter") || ALL_FILTER;
-        applyFilter(filter, { updateHistory: true });
-      });
-    });
-
-    window.addEventListener("popstate", () => {
-      applyFilter(filterFromSearch(window.location.search, categories));
-    });
-
-    applyFilter(filterFromSearch(window.location.search, categories), {
-      updateHistory: true,
-      replace: true,
-    });
-
-    navEl.hidden = false;
   }
 
   async function initPage() {
@@ -301,8 +131,6 @@
 
     const listEl = pageRoot.querySelector(".works-entries");
     const messageEl = pageRoot.querySelector(".works-list-message");
-    const categoryNavEl = pageRoot.querySelector(".works-categories");
-    const categoryListEl = pageRoot.querySelector(".works-category-list");
 
     if (!(listEl instanceof HTMLElement) || !(messageEl instanceof HTMLElement)) {
       return;
@@ -310,16 +138,7 @@
 
     showMessage(messageEl, listEl, LOADING_MESSAGE);
 
-    if (categoryNavEl instanceof HTMLElement) {
-      categoryNavEl.hidden = true;
-    }
-
-    const [fetched, canonicalNames] = await Promise.all([
-      window.CmsLists.fetchWorksIndex("works-list"),
-      window.WorksCategories
-        ? window.WorksCategories.loadCanonicalWorksCategoryNames(fetch, window.location.href)
-        : Promise.resolve(null),
-    ]);
+    const fetched = await window.CmsLists.fetchWorksIndex("works-list");
 
     if (!fetched.ok) {
       showMessage(messageEl, listEl, EMPTY_MESSAGE);
@@ -328,18 +147,8 @@
 
     const works = window.CmsLists.parseWorksIndex(fetched.data);
 
-    if (!works) {
+    if (!works || works.length === 0) {
       showMessage(messageEl, listEl, EMPTY_MESSAGE);
-      return;
-    }
-
-    if (works.length === 0) {
-      showMessage(messageEl, listEl, EMPTY_MESSAGE);
-
-      if (categoryNavEl instanceof HTMLElement && categoryListEl instanceof HTMLElement) {
-        renderCategoryNav(categoryNavEl, listEl, categoryListEl, visibleCategories([], canonicalNames));
-      }
-
       return;
     }
 
@@ -348,10 +157,6 @@
       listEl.appendChild(createWorkArticle(work));
     });
     showList(messageEl, listEl);
-
-    if (categoryNavEl instanceof HTMLElement && categoryListEl instanceof HTMLElement) {
-      renderCategoryNav(categoryNavEl, listEl, categoryListEl, visibleCategories(works, canonicalNames));
-    }
   }
 
   async function initHome() {
@@ -384,7 +189,7 @@
     messageEl.hidden = true;
     messageEl.textContent = "";
 
-    works.slice(0, 3).forEach((work) => {
+    works.slice(0, HOME_LIMIT).forEach((work) => {
       homeRoot.appendChild(createHomeWorkItem(work));
     });
   }

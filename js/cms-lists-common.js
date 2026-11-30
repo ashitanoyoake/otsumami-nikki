@@ -190,10 +190,47 @@
   }
 
   /**
+   * @param {Record<string, unknown>} raw
+   * @returns {boolean}
+   */
+  function isUnpublishedWork(raw) {
+    if (raw.published === false) {
+      return true;
+    }
+
+    const status = readTextValue(raw.status).toLowerCase();
+    return status === "draft" || status === "trash";
+  }
+
+  /**
+   * @param {{ publishDate?: string, slug?: string, title?: string }} a
+   * @param {{ publishDate?: string, slug?: string, title?: string }} b
+   * @returns {number}
+   */
+  function compareWorksNewestFirst(a, b) {
+    const dateA = a.publishDate || "";
+    const dateB = b.publishDate || "";
+
+    if (dateA !== dateB) {
+      return dateB.localeCompare(dateA);
+    }
+
+    const slugA = a.slug || "";
+    const slugB = b.slug || "";
+
+    if (slugA !== slugB) {
+      return slugA.localeCompare(slugB);
+    }
+
+    return (a.title || "").localeCompare(b.title || "", "ja");
+  }
+
+  /**
    * @param {unknown} entry
    * @returns {{
    *   title: string,
    *   href: string,
+   *   publishDate: string,
    *   category: string,
    *   summary: string,
    *   imageSrc: string | null,
@@ -207,6 +244,11 @@
     }
 
     const raw = /** @type {Record<string, unknown>} */ (entry);
+
+    if (isUnpublishedWork(raw)) {
+      return null;
+    }
+
     const title = readTextValue(raw.title);
     const slug = typeof raw.slug === "string" ? raw.slug : "";
     const href = buildEntryHref(slug, "works");
@@ -215,9 +257,12 @@
       return null;
     }
 
+    const publishDate = typeof raw.publishDate === "string" ? raw.publishDate.trim() : "";
+
     return {
       title,
       href,
+      publishDate,
       category: readTextValue(raw.category),
       summary: readTextValue(raw.summary),
       imageSrc: resolveSiteImageSrc(raw.featuredImage),
@@ -270,9 +315,30 @@
    * @returns {ReturnType<typeof normalizeWorkEntry>[] | null}
    */
   function parseWorksIndex(data) {
-    return /** @type {ReturnType<typeof normalizeWorkEntry>[] | null} */ (
-      parseIndexArray(data, "works-list", normalizeWorkEntry)
-    );
+    if (!Array.isArray(data)) {
+      console.error("[works-list] index JSON is not an array", data);
+      return null;
+    }
+
+    /** @type {NonNullable<ReturnType<typeof normalizeWorkEntry>>[]} */
+    const items = [];
+
+    data.forEach((entry, index) => {
+      if (entry && typeof entry === "object" && !Array.isArray(entry) && isUnpublishedWork(/** @type {Record<string, unknown>} */ (entry))) {
+        return;
+      }
+
+      const normalized = normalizeWorkEntry(entry);
+
+      if (normalized) {
+        items.push(normalized);
+        return;
+      }
+
+      console.warn("[works-list] skipped invalid index entry", index, entry);
+    });
+
+    return items.slice().sort(compareWorksNewestFirst);
   }
 
   /**
@@ -325,10 +391,18 @@
     return fetchIndexJson(WORKS_INDEX_URL, label);
   }
 
-  global.CmsLists = {
+  const api = {
     fetchPostsIndex,
     fetchWorksIndex,
     parsePostsIndex,
     parseWorksIndex,
+    normalizeWorkEntry,
+    compareWorksNewestFirst,
   };
-})(window);
+
+  global.CmsLists = api;
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window);
