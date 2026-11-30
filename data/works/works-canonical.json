@@ -2,6 +2,27 @@
   "schemaVersion": 1,
   "works": [
     {
+      "id": 4,
+      "title": "テストタイトル④",
+      "slug": "テストタイトル④",
+      "status": "公開",
+      "publishedAt": "2026-12-01",
+      "category": "",
+      "summary": "",
+      "featuredImage": "",
+      "additionalImages": [],
+      "producedAt": "",
+      "productionInfo": {},
+      "contentBlocks": [
+        {
+          "id": "block-1796080682478-2",
+          "type": "paragraph",
+          "text": "テスト説明文"
+        }
+      ],
+      "updatedAt": "2026-11-30T23:18:24.147Z"
+    },
+    {
       "id": 3,
       "title": "テストタイトル③",
       "slug": "テストタイトル③",
@@ -20,7 +41,6 @@
           "text": "テスト説明文"
         }
       ],
-      "featuredImageDisplayKind": "normal",
       "updatedAt": "2026-11-30T08:09:37.108Z"
     },
     {
