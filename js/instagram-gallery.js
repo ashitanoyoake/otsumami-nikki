@@ -786,7 +786,6 @@
           closeModal({ skipUrl: true });
         }
         renderVisiblePosts({ postId: null });
-        scrollListingIntoView();
       });
     }
 
