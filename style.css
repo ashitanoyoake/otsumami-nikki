@@ -319,7 +319,8 @@ main {
 }
 
 .guide-icon-image-instagram,
-.guide-icon-image-blog {
+.guide-icon-image-blog,
+.guide-icon-image-works {
   width: 96px;
   height: 96px;
 }
@@ -3060,7 +3061,8 @@ button.blog-category-link {
   }
 
   .guide-icon-image-instagram,
-  .guide-icon-image-blog {
+  .guide-icon-image-blog,
+  .guide-icon-image-works {
     width: 96px;
     height: 96px;
   }

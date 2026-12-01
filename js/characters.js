@@ -2,7 +2,7 @@
  * 登場人物データ（data/characters.json）をホームと登場人物ページで共用する。
  */
 (function () {
-  const DATA_URL = new URL("data/characters.json?v=5", window.location.href).href;
+  const DATA_URL = new URL("data/characters.json?v=6", window.location.href).href;
   const HOME_LIMIT = 2;
   const switcherRoot = document.querySelector("[data-character-switcher]");
   const homeRoot = document.querySelector("[data-home-characters]");
