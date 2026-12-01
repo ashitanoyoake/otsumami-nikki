@@ -239,6 +239,7 @@ main {
 .page-deco {
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
+  overflow: visible;
 }
 
 .page-title {
@@ -329,6 +330,23 @@ main {
   height: 160px;
   margin: 0 auto;
   object-fit: contain;
+}
+
+html.js .page-deco-image,
+html.js .page-deco .deco-placeholder {
+  transform-origin: center center;
+  animation: page-deco-pop 0.45s cubic-bezier(0.12, 0.8, 0.25, 1) 1 both;
+}
+
+@keyframes page-deco-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 
@@ -451,6 +469,15 @@ main {
 
 .home-characters .character-card-name {
   margin-bottom: 0;
+}
+
+.home-characters .character-card-image.is-landing {
+  transform-origin: center bottom;
+  animation: character-land 0.6s ease-out 1 both;
+}
+
+.home-characters .character-card-list > li:nth-child(2) .character-card-image.is-landing {
+  animation-delay: 120ms;
 }
 
 @media (min-width: 769px) {
@@ -658,7 +685,10 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .character-stage-image.is-landing {
+  .character-stage-image.is-landing,
+  .home-characters .character-card-image.is-landing,
+  html.js .page-deco-image,
+  html.js .page-deco .deco-placeholder {
     animation: none;
   }
 }

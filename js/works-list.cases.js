@@ -30,7 +30,7 @@ function runOtsumamiWorksListCases() {
   assert(indexHtml.includes("works-list.js?v=6"), "home loads updated works list");
   assert(worksHtml.includes("cms-lists-common.js?v=4"), "works page loads updated cms lists");
   assert(worksHtml.includes("works-list.js?v=6"), "works page loads updated works list");
-  assert(indexHtml.includes("style.css?v=35"), "home CSS cache stays v35");
+  assert(indexHtml.includes("style.css?v=40"), "home CSS cache stays v40");
   assert(styleCss.includes("max-width: calc(100% - 0.9rem)") && styleCss.includes("object-fit: contain"), "work thumbs keep contain inside the stitch frame");
   assert(styleCss.includes(".home-instagram .instagram-new-badge {\n  top: -1rem;\n  left: -0.94rem;"), "home NEW badge offset accounts for PNG padding on PC");
   assert(

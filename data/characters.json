@@ -68,6 +68,19 @@
       "thumbnail": "images/characters/tsumami-mother.png",
       "order": 5,
       "showOnHome": false
+    },
+    {
+      "id": "tsumami-sister-younger",
+      "name": "ツマミ妹",
+      "bio": [
+        "描いてる人の妹",
+        "姉顔負けのしっかり屋さん",
+        "新婚ホヤホヤ"
+      ],
+      "image": "images/characters/tsumami-sister-younger.png",
+      "thumbnail": "images/characters/tsumami-sister-younger.png",
+      "order": 6,
+      "showOnHome": false
     }
   ]
 }

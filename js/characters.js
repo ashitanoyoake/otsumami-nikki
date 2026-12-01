@@ -2,7 +2,7 @@
  * 登場人物データ（data/characters.json）をホームと登場人物ページで共用する。
  */
 (function () {
-  const DATA_URL = new URL("data/characters.json?v=4", window.location.href).href;
+  const DATA_URL = new URL("data/characters.json?v=5", window.location.href).href;
   const HOME_LIMIT = 2;
   const switcherRoot = document.querySelector("[data-character-switcher]");
   const homeRoot = document.querySelector("[data-home-characters]");
@@ -136,7 +136,7 @@
       const image = document.createElement("img");
       image.src = character.image;
       image.alt = character.name + "のイラスト";
-      image.className = "character-card-image";
+      image.className = "character-card-image is-landing";
       image.width = 160;
       image.height = 160;
 
@@ -170,6 +170,7 @@
 
     let selectedId = characters[0].id;
     let landingToken = 0;
+    const ILLUSTRATION_SCROLL_GAP = 12;
 
     /**
      * @param {HTMLImageElement} img
@@ -190,6 +191,141 @@
       });
     }
 
+    function illustrationFrame() {
+      return imageEl.closest(".character-stage-frame") || imageEl;
+    }
+
+    function stickyHeaderOffset() {
+      const header = document.querySelector(".site-header");
+      if (!header) {
+        return ILLUSTRATION_SCROLL_GAP;
+      }
+      const position = window.getComputedStyle(header).position;
+      if (position !== "sticky" && position !== "fixed") {
+        return ILLUSTRATION_SCROLL_GAP;
+      }
+      return Math.ceil(header.getBoundingClientRect().height) + ILLUSTRATION_SCROLL_GAP;
+    }
+
+    function isIllustrationFullyInView() {
+      const rect = illustrationFrame().getBoundingClientRect();
+      if (rect.height <= 0 || rect.width <= 0) {
+        return true;
+      }
+      const topLimit = stickyHeaderOffset();
+      return rect.top >= topLimit - 1 && rect.bottom <= window.innerHeight + 1;
+    }
+
+    function illustrationScrollTop() {
+      const top = window.pageYOffset + illustrationFrame().getBoundingClientRect().top - stickyHeaderOffset();
+      return Math.max(0, Math.round(top));
+    }
+
+    /**
+     * @param {number} distance
+     * @returns {number}
+     */
+    function scrollDurationMs(distance) {
+      const d = Math.abs(distance);
+      if (d < 48) {
+        return 320;
+      }
+      if (d < 220) {
+        return 320 + (d - 48) / 172 * 330;
+      }
+      if (d < 560) {
+        return 650 + (d - 220) / 340 * 150;
+      }
+      return 800;
+    }
+
+    /**
+     * @param {number} t
+     * @returns {number}
+     */
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    /**
+     * @param {number} token
+     * @returns {Promise<void>}
+     */
+    function bringIllustrationIntoView(token) {
+      if (isIllustrationFullyInView()) {
+        return Promise.resolve();
+      }
+      const dest = illustrationScrollTop();
+      const from = window.pageYOffset;
+      const delta = dest - from;
+      if (Math.abs(delta) < 2) {
+        return Promise.resolve();
+      }
+      if (prefersReducedMotion()) {
+        window.scrollTo(0, dest);
+        return Promise.resolve();
+      }
+      return new Promise(function (resolve) {
+        let settled = false;
+        let rafId = 0;
+        let interruptTimer = 0;
+        const duration = scrollDurationMs(delta);
+        const started = performance.now();
+
+        function finish() {
+          if (settled) {
+            return;
+          }
+          settled = true;
+          window.cancelAnimationFrame(rafId);
+          window.removeEventListener("wheel", finish, true);
+          window.removeEventListener("touchmove", finish, true);
+          window.clearTimeout(interruptTimer);
+          resolve();
+        }
+
+        function tick(now) {
+          if (settled || token !== landingToken) {
+            finish();
+            return;
+          }
+          const t = Math.min(1, (now - started) / duration);
+          window.scrollTo(0, from + delta * easeOutCubic(t));
+          if (t < 1) {
+            rafId = window.requestAnimationFrame(tick);
+            return;
+          }
+          window.scrollTo(0, dest);
+          finish();
+        }
+
+        interruptTimer = window.setTimeout(function () {
+          if (settled) {
+            return;
+          }
+          window.addEventListener("wheel", finish, { passive: true, capture: true });
+          window.addEventListener("touchmove", finish, { passive: true, capture: true });
+        }, 80);
+
+        rafId = window.requestAnimationFrame(tick);
+        if (token !== landingToken) {
+          finish();
+        }
+      });
+    }
+
+    /**
+     * @param {number} token
+     */
+    function playLanding(token) {
+      if (token !== landingToken || prefersReducedMotion()) {
+        return;
+      }
+      imageEl.classList.remove("is-landing");
+      void imageEl.offsetWidth;
+      imageEl.classList.add("is-landing");
+    }
+
     /**
      * @param {ReturnType<typeof normalizeCharacter>} character
      * @param {boolean} animate
@@ -199,22 +335,24 @@
       nameEl.textContent = character.name;
       renderBio(bioEl, character.bio);
       imageEl.alt = character.name + "のイラスト";
-      imageEl.classList.remove("is-landing");
 
       if (imageEl.getAttribute("src") !== character.image) {
+        imageEl.classList.remove("is-landing");
         imageEl.src = character.image;
       }
 
-      if (!animate || prefersReducedMotion()) {
+      if (!animate) {
         return;
       }
 
+      imageEl.classList.remove("is-landing");
       whenImageReady(imageEl).then(function () {
         if (token !== landingToken) {
-          return;
+          return null;
         }
-        void imageEl.offsetWidth;
-        imageEl.classList.add("is-landing");
+        return bringIllustrationIntoView(token);
+      }).then(function () {
+        playLanding(token);
       });
     }
 
