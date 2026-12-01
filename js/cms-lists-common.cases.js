@@ -117,12 +117,12 @@ function runCmsListsCommonCases() {
   const live = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "works", "works-index.json"), "utf8"));
   const liveSorted = parseWorksIndex(live);
   assert(
-    slugs(liveSorted) === "テストタイトル/テストタイトル②/テストタイトル③/テストタイトル④",
+    slugs(liveSorted) === "テストタイトル②/テストタイトル③/テストタイトル/テストタイトル④",
     "live 4 works list oldest-first",
   );
   assert(
-    slugs(selectHomeWorks(liveSorted, 3)) === "テストタイトル④/テストタイトル③/テストタイトル②",
-    "live 4 works home is ④③②",
+    slugs(selectHomeWorks(liveSorted, 3)) === "テストタイトル④/テストタイトル/テストタイトル③",
+    "live 4 works home is ④ / 無印 / ③",
   );
 
   const posts = parsePostsIndex([

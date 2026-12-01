@@ -136,7 +136,7 @@ async function runOtsumamiBlogCategoryCases() {
   assert(indexHtml.includes('href="blog.html"'), "home more link stays blog.html");
   assert(indexHtml.includes("もっと見る →"), "home more-link arrow remains");
   assert(blogHtml.includes("blog-list.js?v=2") && indexHtml.includes("blog-list.js?v=2"), "blog-list cache query is updated");
-  assert(indexHtml.includes("style.css?v=33") && blogHtml.includes("style.css?v=33"), "CSS cache stays v33");
+  assert(indexHtml.includes("style.css?v=34") && blogHtml.includes("style.css?v=34"), "CSS cache stays v34");
 
   console.log("otsumami blog category cases: all passed");
 }

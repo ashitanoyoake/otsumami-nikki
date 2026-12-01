@@ -453,6 +453,19 @@ main {
   margin-bottom: 0;
 }
 
+@media (min-width: 769px) {
+  .home-characters .character-card-list {
+    width: 65%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-characters .character-card-image {
+    width: 182px;
+    height: 182px;
+  }
+}
+
 .character-switcher {
   display: flex;
   flex-direction: column;
@@ -526,14 +539,18 @@ main {
 .character-stage-bio {
   min-height: 3.6em;
   width: 100%;
-  max-width: 22rem;
+  max-width: min(28rem, 100%);
+  box-sizing: border-box;
+  padding: 0 0.4rem;
 }
 
 .character-stage-bio p {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.55rem;
   font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.8;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .character-stage-bio p:last-child {
@@ -2929,6 +2946,9 @@ button.blog-category-link {
 
   .character-stage-bio p {
     font-size: 0.82rem;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .character-picker {

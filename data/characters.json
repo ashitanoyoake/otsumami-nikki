@@ -9,8 +9,11 @@
       "id": "tsumami",
       "name": "ツマミ",
       "bio": [
-        "イラストを描いたり、好きなものを楽しんだり。",
-        "日々のあれこれをマイペースに記録しています。"
+        "この漫画を描いてる人",
+        "会社員 兼 漫画アシスタントとして働く",
+        "いつか絶対会社辞めたいマン",
+        "趣味：お絵描き・ネイル・映画・編み物",
+        "推し：三宅健・細谷佳正"
       ],
       "image": "images/characters/tsumami.png",
       "thumbnail": "images/characters/tsumami.png",
@@ -20,7 +23,11 @@
     {
       "id": "dannu",
       "name": "ダンヌ",
-      "bio": [],
+      "bio": [
+        "描いてる人の夫",
+        "絵もかけるしDIYやホームページ作成なども出来る",
+        "趣味：映画鑑賞・ガンプラ・読書"
+      ],
       "image": "images/characters/dannu.png",
       "thumbnail": "images/characters/dannu.png",
       "order": 2,
@@ -29,7 +36,10 @@
     {
       "id": "dannu-mother",
       "name": "ダンヌ母",
-      "bio": [],
+      "bio": [
+        "描いてる人の夫の母",
+        "BTSのジミンちゃんが生きがい"
+      ],
       "image": "images/characters/dannu-mother.png",
       "thumbnail": "images/characters/dannu-mother.png",
       "order": 3,
@@ -38,7 +48,11 @@
     {
       "id": "tsumami-sister",
       "name": "ツマミ姉",
-      "bio": [],
+      "bio": [
+        "描いてる人の姉",
+        "ほぼ親友ポジション",
+        "口癖は金がない"
+      ],
       "image": "images/characters/tsumami-sister.png",
       "thumbnail": "images/characters/tsumami-sister.png",
       "order": 4,
@@ -47,7 +61,10 @@
     {
       "id": "tsumami-mother",
       "name": "ツマミ母",
-      "bio": [],
+      "bio": [
+        "描いてる人の母",
+        "恋多き逞しき女"
+      ],
       "image": "images/characters/tsumami-mother.png",
       "thumbnail": "images/characters/tsumami-mother.png",
       "order": 5,
