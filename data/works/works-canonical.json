@@ -2,27 +2,6 @@
   "schemaVersion": 1,
   "works": [
     {
-      "id": 3,
-      "title": "テストタイトル③",
-      "slug": "テストタイトル③",
-      "status": "公開",
-      "publishedAt": "2026-11-30",
-      "category": "",
-      "summary": "",
-      "featuredImage": "/images/posts/b3d22906.png",
-      "additionalImages": [],
-      "producedAt": "",
-      "productionInfo": {},
-      "contentBlocks": [
-        {
-          "id": "block-1796026094275-8",
-          "type": "paragraph",
-          "text": "テスト説明文"
-        }
-      ],
-      "updatedAt": "2026-11-30T08:09:52.330Z"
-    },
-    {
       "id": 2,
       "title": "テストタイトル②",
       "slug": "テストタイトル②",
