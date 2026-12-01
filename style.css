@@ -470,7 +470,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.4rem;
+  gap: 0.9rem;
   width: 100%;
 }
 
@@ -529,15 +529,15 @@ main {
 
 .character-stage-name {
   min-height: 1.6em;
-  margin: 0.35rem 0 0.5rem;
-  font-size: 1rem;
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.22rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--text);
 }
 
 .character-stage-bio {
-  min-height: 3.6em;
+  min-height: 0;
   width: 100%;
   max-width: min(28rem, 100%);
   box-sizing: border-box;
@@ -545,9 +545,9 @@ main {
 }
 
 .character-stage-bio p {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.36rem;
   font-size: 0.88rem;
-  color: var(--text-muted);
+  color: #707070;
   line-height: 1.9;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -2919,6 +2919,33 @@ button.blog-category-link {
     margin-bottom: 0.65rem;
   }
 
+  .home-characters .character-card-list {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 80%;
+    min-width: min(100%, 14.3rem);
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    gap: clamp(0.55rem, 6.5vw, 1.7rem);
+  }
+
+  .home-characters .character-card-list > li {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .home-characters .character-card {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .home-characters .character-card-image {
+    width: 104px;
+    height: 104px;
+  }
+
   .character-card-name {
     margin-bottom: 0.55rem;
     font-size: 0.68rem;
@@ -2941,11 +2968,13 @@ button.blog-category-link {
   }
 
   .character-stage-name {
-    font-size: 0.92rem;
+    font-size: 1.14rem;
   }
 
   .character-stage-bio p {
     font-size: 0.82rem;
+    color: #707070;
+    margin-bottom: 0.36rem;
     line-height: 1.9;
     overflow-wrap: anywhere;
     word-break: break-word;
