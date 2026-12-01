@@ -163,7 +163,7 @@
       link.href = item.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "LINE STOREで見る →";
+      link.textContent = "LINE STOREで見る";
       store.appendChild(link);
       article.appendChild(store);
     }

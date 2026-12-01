@@ -131,10 +131,11 @@ async function runOtsumamiBlogCategoryCases() {
   const postsIndex = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "posts", "posts-index.json"), "utf8"));
   assert(Array.isArray(postsIndex) && postsIndex.length === 0, "live posts index stays empty");
   assert(indexHtml.includes('href="blog.html"'), "home more link stays blog.html");
-  assert(indexHtml.includes("もっと見る →"), "home more-link arrow remains");
+  assert(indexHtml.includes(">もっと見る</a>"), "home more-link text stays");
+  assert(!indexHtml.includes("もっと見る →"), "home more-link has no decorative arrow");
   assert(blogHtml.includes("blog-list.js?v=2") && indexHtml.includes("blog-list.js?v=2"), "blog-list cache query is updated");
-  assert(indexHtml.includes("style.css?v=47"), "home CSS cache stays v47");
-  assert(blogHtml.includes("style.css?v=47"), "blog CSS cache stays v47");
+  assert(indexHtml.includes("style.css?v=48"), "home CSS cache stays v48");
+  assert(blogHtml.includes("style.css?v=48"), "blog CSS cache stays v48");
 
   console.log("otsumami blog category cases: all passed");
 }

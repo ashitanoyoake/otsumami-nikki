@@ -64,8 +64,7 @@ a:hover {
 
 .menu-toggle,
 .nav-item-icon,
-.nav-item-icon-placeholder,
-.nav-item-arrow {
+.nav-item-icon-placeholder {
   display: none;
 }
 
@@ -2994,14 +2993,6 @@ button.blog-category-link {
     flex: 1 1 auto;
     min-width: 0;
     text-align: left;
-  }
-
-  .nav-item-arrow {
-    display: inline-block;
-    flex-shrink: 0;
-    color: var(--accent);
-    font-size: 0.9rem;
-    line-height: 1;
   }
 
   html:not(.js) .menu-toggle {

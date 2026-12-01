@@ -66,6 +66,45 @@
     }
   }
 
+  function isNavChrome(node) {
+    return node instanceof Node && (nav.contains(node) || toggle.contains(node));
+  }
+
+  let suppressBackgroundClick = false;
+
+  function dismissFromBackground(event) {
+    if (!open || !mq.matches) {
+      return false;
+    }
+    const target = event.target;
+    if (isNavChrome(target)) {
+      return false;
+    }
+    if (header.contains(target)) {
+      closeMenu({ restoreFocus: false });
+      return false;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    suppressBackgroundClick = true;
+    closeMenu();
+    window.setTimeout(function () {
+      suppressBackgroundClick = false;
+    }, 400);
+    return true;
+  }
+
+  document.addEventListener("pointerdown", dismissFromBackground, { capture: true, passive: false });
+  document.addEventListener("click", function (event) {
+    if (suppressBackgroundClick) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressBackgroundClick = false;
+      return;
+    }
+    dismissFromBackground(event);
+  }, true);
+
   toggle.addEventListener("click", function (event) {
     event.preventDefault();
     toggleMenu();
