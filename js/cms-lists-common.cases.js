@@ -51,7 +51,7 @@ function runCmsListsCommonCases() {
 
   assert(slugs(sorted) === "one/two/three/four", "oldest first, same-day uses index file order reversed");
   assert(sorted.every((work) => work.slug !== "hidden"), "drafts are excluded from the sorted list");
-  assert(slugs(selectHomeWorks(sorted, 3)) === "two/three/four", "home takes newest 3 then keeps oldest-first");
+  assert(slugs(selectHomeWorks(sorted, 3)) === "four/three/two", "home takes newest 3 and shows them newest-first");
 
   const one = parseWorksIndex([{ title: "①", slug: "one", publishDate: "2026-01-01" }]);
   assert(slugs(selectHomeWorks(one, 3)) === "one", "1 published work is shown on home");
@@ -60,14 +60,14 @@ function runCmsListsCommonCases() {
     { title: "②", slug: "two", publishDate: "2026-02-01" },
     { title: "①", slug: "one", publishDate: "2026-01-01" },
   ]);
-  assert(slugs(selectHomeWorks(two, 3)) === "one/two", "2 published works stay oldest-first on home");
+  assert(slugs(selectHomeWorks(two, 3)) === "two/one", "2 published works are newest-first on home");
 
   const three = parseWorksIndex([
     { title: "③", slug: "three", publishDate: "2026-03-01" },
     { title: "②", slug: "two", publishDate: "2026-02-01" },
     { title: "①", slug: "one", publishDate: "2026-01-01" },
   ]);
-  assert(slugs(selectHomeWorks(three, 3)) === "one/two/three", "3 published works stay oldest-first on home");
+  assert(slugs(selectHomeWorks(three, 3)) === "three/two/one", "3 published works are newest-first on home");
 
   const five = parseWorksIndex([
     { title: "⑤", slug: "five", publishDate: "2026-05-01" },
@@ -77,7 +77,7 @@ function runCmsListsCommonCases() {
     { title: "①", slug: "one", publishDate: "2026-01-01" },
   ]);
   assert(slugs(five) === "one/two/three/four/five", "list keeps all works oldest-first after a new work");
-  assert(slugs(selectHomeWorks(five, 3)) === "three/four/five", "home becomes ③④⑤ after ⑤ is added");
+  assert(slugs(selectHomeWorks(five, 3)) === "five/four/three", "home becomes ⑤④③ after ⑤ is added");
 
   const updated = parseWorksIndex([
     { title: "④改", slug: "four", publishDate: "2026-05-01", updatedAt: "2026-12-31T00:00:00.000Z" },
@@ -86,7 +86,7 @@ function runCmsListsCommonCases() {
     { title: "①", slug: "one", publishDate: "2026-01-01", updatedAt: "2099-01-01T00:00:00.000Z" },
   ]);
   assert(slugs(updated) === "one/two/three/four", "updatedAt does not change list order");
-  assert(slugs(selectHomeWorks(updated, 3)) === "two/three/four", "updatedAt does not change home order");
+  assert(slugs(selectHomeWorks(updated, 3)) === "four/three/two", "updatedAt does not change home order");
 
   const missingDate = parseWorksIndex([
     { title: "日付あり", slug: "dated", publishDate: "2026-02-01" },
@@ -94,7 +94,7 @@ function runCmsListsCommonCases() {
     { title: "不正", slug: "bad", publishDate: "not-a-date" },
   ]);
   assert(slugs(missingDate) === "bad/missing/dated", "invalid dates sort as oldest and stay stable by source index");
-  assert(slugs(selectHomeWorks(missingDate, 3)) === "bad/missing/dated", "home still shows 3 including invalid dates when that is all");
+  assert(slugs(selectHomeWorks(missingDate, 3)) === "dated/missing/bad", "home still shows 3 including invalid dates when that is all");
 
   const datedWinsHome = parseWorksIndex([
     { title: "新", slug: "new", publishDate: "2026-05-01" },
@@ -102,7 +102,7 @@ function runCmsListsCommonCases() {
     { title: "古", slug: "old", publishDate: "2026-03-01" },
     { title: "欠損", slug: "missing" },
   ]);
-  assert(slugs(selectHomeWorks(datedWinsHome, 3)) === "old/mid/new", "home latest 3 ignore missing dates when dated works exist");
+  assert(slugs(selectHomeWorks(datedWinsHome, 3)) === "new/mid/old", "home latest 3 ignore missing dates when dated works exist");
 
   assert(selectHomeWorks([], 3).length === 0, "0 published works stay empty");
   assert(parseWorksIndex([]).length === 0, "empty index parses to empty list");
@@ -121,8 +121,8 @@ function runCmsListsCommonCases() {
     "live 4 works list oldest-first",
   );
   assert(
-    slugs(selectHomeWorks(liveSorted, 3)) === "テストタイトル②/テストタイトル③/テストタイトル④",
-    "live 4 works home is ②③④",
+    slugs(selectHomeWorks(liveSorted, 3)) === "テストタイトル④/テストタイトル③/テストタイトル②",
+    "live 4 works home is ④③②",
   );
 
   const posts = parsePostsIndex([

@@ -264,7 +264,7 @@
   }
 
   /**
-   * 古い順の配列から最新N件を取り、その中では古い順のまま返す。
+   * 古い順の配列から最新N件を取り、新しい順で返す。
    * @param {unknown[]} works
    * @param {number} [limit]
    * @returns {unknown[]}
@@ -275,7 +275,7 @@
     }
 
     const size = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : 3;
-    return works.slice(-size);
+    return works.slice(-size).reverse();
   }
 
   /**

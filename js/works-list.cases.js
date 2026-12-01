@@ -24,13 +24,15 @@ function runOtsumamiWorksListCases() {
   assert(!worksListJs.includes("works-entry-category"), "list cards do not show category");
   assert(!worksHtml.includes("works-categories"), "works.html has no category nav");
   assert(!worksHtml.includes("works-categories.js"), "works.html does not load category script");
-  assert(worksListJs.includes("selectHomeWorks(works, HOME_LIMIT)"), "home uses latest 3 in oldest-first among them");
+  assert(worksListJs.includes("selectHomeWorks(works, HOME_LIMIT)"), "home uses latest 3 in newest-first among them");
   assert(worksListJs.includes("const HOME_LIMIT = 3"), "home works limit stays 3");
-  assert(indexHtml.includes("cms-lists-common.js?v=3"), "home loads updated cms lists");
+  assert(indexHtml.includes("cms-lists-common.js?v=4"), "home loads updated cms lists");
   assert(indexHtml.includes("works-list.js?v=6"), "home loads updated works list");
-  assert(worksHtml.includes("cms-lists-common.js?v=3"), "works page loads updated cms lists");
+  assert(worksHtml.includes("cms-lists-common.js?v=4"), "works page loads updated cms lists");
   assert(worksHtml.includes("works-list.js?v=6"), "works page loads updated works list");
-  assert(indexHtml.includes("style.css?v=31"), "home CSS cache stays v31");
+  assert(indexHtml.includes("style.css?v=32"), "home CSS cache stays v32");
+  assert(styleCss.includes("max-width: calc(100% - 0.9rem)") && styleCss.includes("object-fit: contain"), "work thumbs keep contain inside the stitch frame");
+  assert(styleCss.includes(".home-instagram .instagram-new-badge {\n  top: -1rem;\n  left: -0.94rem;"), "home NEW badge offset accounts for PNG padding on PC");
   assert(
     /@media \(max-width: 768px\) \{[\s\S]*\.home-works-list \{\s*grid-template-columns: repeat\(3, 1fr\);\s*gap: 0\.5rem;/.test(styleCss),
     "home works is 3 columns on small screens like 絵日記",
