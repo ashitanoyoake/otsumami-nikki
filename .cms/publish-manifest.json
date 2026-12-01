@@ -10,6 +10,7 @@
     "data/posts/posts-index.json",
     "data/works/works-canonical.json",
     "data/works/works-index.json",
+    "images/posts/050c3639.jpg",
     "images/posts/b3d22906.png",
     "images/posts/b702b8f5.png",
     "images/posts/fe967f8a.png",
@@ -19,5 +20,5 @@
     "works/テストタイトル③.html",
     "works/テストタイトル④.html"
   ],
-  "updatedAt": "2026-12-01T01:37:27.494Z"
+  "updatedAt": "2026-12-01T08:36:56.856Z"
 }
