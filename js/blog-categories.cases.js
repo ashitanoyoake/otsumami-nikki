@@ -129,15 +129,12 @@ async function runOtsumamiBlogCategoryCases() {
   );
   assert(styleCss.includes(".work-detail__body h2 {\n  margin: 0 0 1rem;\n  font-family: \"Zen Maru Gothic\", sans-serif;\n  font-size: 0.95rem;"), "work detail heading CSS stays separate");
   const postsIndex = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "posts", "posts-index.json"), "utf8"));
-  const withThumb = postsIndex.find((post) => post.slug === "テストタイトル");
-  const withoutThumb = postsIndex.find((post) => post.slug === "テストタイトル③");
-  assert(withThumb && withThumb.thumbnail === "/images/posts/fe967f8a.png", "live テストタイトル keeps its thumbnail field");
-  assert(withoutThumb && withoutThumb.thumbnail === "", "live テストタイトル③ still has an empty thumbnail");
+  assert(Array.isArray(postsIndex) && postsIndex.length === 0, "live posts index stays empty");
   assert(indexHtml.includes('href="blog.html"'), "home more link stays blog.html");
   assert(indexHtml.includes("もっと見る →"), "home more-link arrow remains");
   assert(blogHtml.includes("blog-list.js?v=2") && indexHtml.includes("blog-list.js?v=2"), "blog-list cache query is updated");
-  assert(indexHtml.includes("style.css?v=41"), "home CSS cache stays v41");
-  assert(blogHtml.includes("style.css?v=41"), "blog CSS cache stays v41");
+  assert(indexHtml.includes("style.css?v=47"), "home CSS cache stays v47");
+  assert(blogHtml.includes("style.css?v=47"), "blog CSS cache stays v47");
 
   console.log("otsumami blog category cases: all passed");
 }

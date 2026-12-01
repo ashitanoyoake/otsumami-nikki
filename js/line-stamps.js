@@ -116,7 +116,7 @@
 
   /**
    * @param {ReturnType<typeof normalizeItem>} item
-   * @param {{ includeDescription: boolean, includeStoreLink: boolean }} options
+   * @param {{ includeDescription: boolean, includeStoreLink: boolean, lightbox?: boolean }} options
    */
   function createCard(item, options) {
     const article = document.createElement("article");
@@ -130,7 +130,18 @@
     image.alt = item.name;
     image.width = 660;
     image.height = 350;
-    media.appendChild(image);
+    if (options.lightbox) {
+      const zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "stamp-card-zoom";
+      zoom.setAttribute("aria-haspopup", "dialog");
+      zoom.setAttribute("aria-label", item.name + "を拡大表示");
+      image.alt = "";
+      zoom.appendChild(image);
+      media.appendChild(zoom);
+    } else {
+      media.appendChild(image);
+    }
     article.appendChild(media);
 
     const name = document.createElement("h2");
@@ -165,7 +176,7 @@
   /**
    * @param {HTMLElement} listEl
    * @param {ReturnType<typeof normalizeItem>[]} items
-   * @param {{ includeDescription: boolean, includeStoreLink: boolean }} options
+   * @param {{ includeDescription: boolean, includeStoreLink: boolean, lightbox?: boolean }} options
    */
   function renderList(listEl, items, options) {
     listEl.replaceChildren();
@@ -184,7 +195,7 @@
       showMessage(messageEl, listEl, EMPTY_MESSAGE);
       return;
     }
-    renderList(listEl, items, { includeDescription: true, includeStoreLink: true });
+    renderList(listEl, items, { includeDescription: true, includeStoreLink: true, lightbox: true });
     showList(messageEl, listEl);
   }
 

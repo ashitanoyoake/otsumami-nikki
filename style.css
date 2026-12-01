@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap");
 
 /* ========================================
    基本設定
@@ -52,7 +52,8 @@ a:hover {
 .blog-entry-title,
 .blog-post-title,
 .work-detail-title,
-.work-detail__title {
+.work-detail__title,
+.back-to-top-label {
   font-family: "Zen Maru Gothic", sans-serif;
 }
 
@@ -320,7 +321,10 @@ main {
 
 .guide-icon-image-instagram,
 .guide-icon-image-blog,
-.guide-icon-image-works {
+.guide-icon-image-works,
+.guide-icon-image-line-stamps,
+.guide-icon-image-sns,
+.guide-icon-image-contact {
   width: 96px;
   height: 96px;
 }
@@ -692,6 +696,14 @@ html.js .page-deco .deco-placeholder {
   html.js .page-deco .deco-placeholder {
     animation: none;
   }
+
+  .back-to-top {
+    transition: none;
+  }
+
+  .stamp-lightbox {
+    transition: none;
+  }
 }
 
 .stamp-card-list {
@@ -730,6 +742,25 @@ html.js .page-deco .deco-placeholder {
 .stamp-card-media a {
   display: block;
   color: inherit;
+}
+
+[data-line-stamps] .stamp-card-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+[data-line-stamps] .stamp-card-zoom .stamp-card-image {
+  border-radius: 4px;
 }
 
 .stamp-card-image {
@@ -801,6 +832,80 @@ html.js .page-deco .deco-placeholder {
 .stamp-card-store a:hover {
   color: var(--accent);
   opacity: 0.72;
+}
+
+html.stamp-lightbox-open,
+body.stamp-lightbox-open {
+  overflow: hidden;
+}
+
+body.stamp-lightbox-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+.stamp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background-color: rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.stamp-lightbox[hidden] {
+  display: none;
+}
+
+.stamp-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stamp-lightbox-image {
+  display: block;
+  max-width: min(96vw, 100%);
+  max-height: calc(100vh - 5.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.stamp-lightbox-close {
+  position: absolute;
+  top: calc(0.7rem + env(safe-area-inset-top, 0px));
+  right: calc(0.7rem + env(safe-area-inset-right, 0px));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.stamp-lightbox-close:hover,
+.stamp-lightbox-close:focus-visible {
+  background-color: rgba(0, 0, 0, 0.8);
+  outline: none;
 }
 
 .sns-card-list {
@@ -1214,7 +1319,9 @@ a.home-works-item:hover {
 }
 
 .instagram-gallery-item:hover,
-.instagram-gallery-item:focus-visible {
+.instagram-gallery-item:focus-visible,
+[data-line-stamps] .stamp-card-zoom:hover,
+[data-line-stamps] .stamp-card-zoom:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -3062,7 +3169,10 @@ button.blog-category-link {
 
   .guide-icon-image-instagram,
   .guide-icon-image-blog,
-  .guide-icon-image-works {
+  .guide-icon-image-works,
+  .guide-icon-image-line-stamps,
+  .guide-icon-image-sns,
+  .guide-icon-image-contact {
     width: 96px;
     height: 96px;
   }
@@ -3242,6 +3352,19 @@ button.blog-category-link {
     max-height: calc(92vh - 8rem);
   }
 
+  .stamp-lightbox {
+    padding: 0.8rem;
+  }
+
+  .stamp-lightbox-close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .stamp-lightbox-image {
+    max-height: calc(100vh - 6rem);
+  }
+
   /* --- お仕事一覧ページ --- */
   .works-entries {
     grid-template-columns: repeat(2, 1fr);
@@ -3306,4 +3429,77 @@ button.blog-category-link {
     font-size: 0.9rem;
   }
 
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.1rem;
+  bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 80px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  color: var(--text);
+}
+
+.back-to-top img {
+  display: block;
+  width: 80px;
+  height: auto;
+}
+
+.back-to-top-label {
+  display: block;
+  margin: 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #555555;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0 3px #fff, 0 0 5px #fff;
+}
+
+html:not(.js) .back-to-top {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 0.7rem;
+    bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    width: 60px;
+  }
+
+  .back-to-top img {
+    width: 60px;
+  }
+
+  .back-to-top-label {
+    font-size: 0.6rem;
+  }
 }

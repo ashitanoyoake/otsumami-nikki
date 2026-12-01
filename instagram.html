@@ -9,12 +9,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=47">
   <script>document.documentElement.classList.add("js");</script>
   <meta property="og:image" content="https://otsumaminikki.com/images/posts/050c3639.jpg">
   <meta name="twitter:image" content="https://otsumaminikki.com/images/posts/050c3639.jpg">
 </head>
-<body>
+<body id="top">
 
   <header class="site-header">
     <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く">
@@ -63,14 +63,14 @@
         </li>
         <li>
           <a href="line-stamps.html">
-            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <img src="images/line-stamps.png?v=1" alt="" class="nav-item-icon" width="36" height="36">
             <span class="nav-item-label">LINEスタンプ</span>
             <span class="nav-item-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
           <a href="sns.html">
-            <span class="nav-item-icon nav-item-icon-placeholder" aria-hidden="true">準備中</span>
+            <img src="images/sns.png?v=1" alt="" class="nav-item-icon" width="36" height="36">
             <span class="nav-item-label">SNS</span>
             <span class="nav-item-arrow" aria-hidden="true">→</span>
           </a>
@@ -115,6 +115,12 @@
     <p class="footer-copy">© 2026 おつまみ日記！</p>
   </footer>
 
+  <a href="#top" class="back-to-top" data-back-to-top aria-label="ページの先頭へ戻る" aria-hidden="true" tabindex="-1">
+    <span class="back-to-top-label">TOP</span>
+    <img src="images/back-to-top.png?v=1" alt="" width="80" height="80">
+  </a>
+
+
   <div class="instagram-modal" role="dialog" aria-modal="true" aria-label="絵日記投稿の拡大表示" hidden>
     <div class="instagram-modal-inner">
       <button type="button" class="instagram-modal-prev" aria-label="前の画像" hidden>←</button>
@@ -135,5 +141,6 @@
   <script src="js/instagram-classifications.js?v=5"></script>
   <script src="js/instagram-gallery.js?v=10"></script>
   <script src="js/site-nav.js?v=1"></script>
+  <script src="js/back-to-top.js?v=4"></script>
 </body>
 </html>

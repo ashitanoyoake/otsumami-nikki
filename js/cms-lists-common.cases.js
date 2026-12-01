@@ -116,14 +116,7 @@ function runCmsListsCommonCases() {
 
   const live = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "works", "works-index.json"), "utf8"));
   const liveSorted = parseWorksIndex(live);
-  assert(
-    slugs(liveSorted) === "テストタイトル②/テストタイトル③/テストタイトル/テストタイトル④",
-    "live 4 works list oldest-first",
-  );
-  assert(
-    slugs(selectHomeWorks(liveSorted, 3)) === "テストタイトル④/テストタイトル/テストタイトル③",
-    "live 4 works home is ④ / 無印 / ③",
-  );
+  assert(liveSorted.length === 0, "live works index stays empty");
 
   const posts = parsePostsIndex([
     { title: "後", slug: "later", publishDate: "2026-12-01", excerpt: "a" },
