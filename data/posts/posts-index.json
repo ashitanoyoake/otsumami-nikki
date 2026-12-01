@@ -1,17 +1,5 @@
 [
   {
-    "id": 3,
-    "title": "テストタイトル③",
-    "publishDate": "2026-12-01",
-    "category": "日々のこと",
-    "tags": [],
-    "thumbnail": "",
-    "slug": "テストタイトル③",
-    "markdownPath": "2026-12-01-テストタイトル③.md",
-    "excerpt": "テスト文章",
-    "updatedAt": "2026-11-30T23:31:54.262Z"
-  },
-  {
     "id": 2,
     "title": "テストタイトル②-1",
     "publishDate": "2026-12-01",
