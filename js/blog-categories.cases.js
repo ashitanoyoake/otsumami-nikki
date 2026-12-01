@@ -116,11 +116,27 @@ async function runOtsumamiBlogCategoryCases() {
   const styleCss = fs.readFileSync(path.join(__dirname, "..", "style.css"), "utf8");
   assert(!blogListJs.includes("-arrow"), "blog cards do not render a side arrow");
   assert(blogListJs.includes("link.href = post.href"), "blog cards stay linked to the detail page");
+  assert(!blogListJs.includes("eyecatch") && !blogListJs.includes("imageSrc"), "blog cards never render an eyecatch image");
   assert(!styleCss.includes("blog-entry-arrow") && !styleCss.includes("home-blog-entry-arrow"), "blog card arrow CSS is removed");
+  assert(!styleCss.includes("blog-entry-eyecatch") && !styleCss.includes("home-blog-entry-eyecatch"), "blog list eyecatch CSS is removed");
+  assert(!styleCss.includes("blog-entry-image") && !styleCss.includes("home-blog-entry-image"), "blog list image CSS is removed");
+  assert(styleCss.includes(".blog-post-body img") && styleCss.includes(".blog-post-figure"), "blog detail body images keep their CSS");
+  assert(styleCss.includes(".blog-post-body h2") && styleCss.includes("border-bottom: 1px solid rgba(200, 135, 74, 0.45)"), "blog detail h2 has a light orange underline");
+  assert(styleCss.includes(".blog-post-body blockquote") && styleCss.includes("border-left: 3px solid var(--accent)"), "blog detail quotes have a left accent line");
+  assert(
+    /\/\* ブログ詳細（CMS生成）：元画像の縦横比を維持し、本文幅を超えない \*\/\s*\.blog-post-thumb,\s*\.blog-post-thumb\[hidden\] \{\s*display: none !important;/.test(styleCss),
+    "blog detail header eyecatch is hidden by CSS",
+  );
+  assert(styleCss.includes(".work-detail__body h2 {\n  margin: 0 0 1rem;\n  font-family: \"Zen Maru Gothic\", sans-serif;\n  font-size: 0.95rem;"), "work detail heading CSS stays separate");
+  const postsIndex = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "posts", "posts-index.json"), "utf8"));
+  const withThumb = postsIndex.find((post) => post.slug === "テストタイトル");
+  const withoutThumb = postsIndex.find((post) => post.slug === "テストタイトル③");
+  assert(withThumb && withThumb.thumbnail === "/images/posts/fe967f8a.png", "live テストタイトル keeps its thumbnail field");
+  assert(withoutThumb && withoutThumb.thumbnail === "", "live テストタイトル③ still has an empty thumbnail");
   assert(indexHtml.includes('href="blog.html"'), "home more link stays blog.html");
   assert(indexHtml.includes("もっと見る →"), "home more-link arrow remains");
-  assert(blogHtml.includes("blog-list.js?v=1") && indexHtml.includes("blog-list.js?v=1"), "blog-list cache query is updated");
-  assert(indexHtml.includes("style.css?v=32") && blogHtml.includes("style.css?v=32"), "CSS cache stays v32");
+  assert(blogHtml.includes("blog-list.js?v=2") && indexHtml.includes("blog-list.js?v=2"), "blog-list cache query is updated");
+  assert(indexHtml.includes("style.css?v=33") && blogHtml.includes("style.css?v=33"), "CSS cache stays v33");
 
   console.log("otsumami blog category cases: all passed");
 }

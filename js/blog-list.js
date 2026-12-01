@@ -93,21 +93,6 @@
     }
 
     link.appendChild(info);
-
-    if (post.imageSrc) {
-      const figure = document.createElement("figure");
-      figure.className = `${options.classPrefix}-eyecatch`;
-
-      const img = document.createElement("img");
-      img.className = `${options.classPrefix}-image`;
-      img.src = post.imageSrc;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      figure.appendChild(img);
-      link.appendChild(figure);
-    }
-
     article.appendChild(link);
     return article;
   }

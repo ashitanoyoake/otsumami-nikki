@@ -942,9 +942,7 @@ main {
 }
 
 .home-blog-entry-link {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
+  display: block;
   padding: 1.15rem 0;
   color: var(--text);
 }
@@ -1008,31 +1006,6 @@ main {
   font-size: 0.78rem;
   color: #999;
   line-height: 1.65;
-}
-
-.home-blog-entry-eyecatch {
-  flex-shrink: 0;
-  width: 148px;
-  margin: 0;
-}
-
-.home-blog-entry-image,
-.home-blog-eyecatch-placeholder {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 5px;
-}
-
-.home-blog-eyecatch-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--accent-light);
-  color: #c9a07a;
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
 }
 
 .thumb-row {
@@ -1849,7 +1822,6 @@ a.work-detail__category:focus-visible {
 }
 
 .blog-post-body p,
-.blog-post-body blockquote,
 .work-detail-body p,
 .work-detail__body p,
 .work-detail__body blockquote {
@@ -1861,14 +1833,12 @@ a.work-detail__category:focus-visible {
 }
 
 .blog-post-body p:last-child,
-.blog-post-body blockquote:last-child,
 .work-detail-body p:last-child,
 .work-detail__body p:last-child,
 .work-detail__body blockquote:last-child {
   margin-bottom: 0;
 }
 
-.blog-post-body h2,
 .work-detail__body h2 {
   margin: 0 0 1rem;
   font-family: "Zen Maru Gothic", sans-serif;
@@ -1876,6 +1846,62 @@ a.work-detail__category:focus-visible {
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--text);
+}
+
+.blog-post-body h2,
+.blog-post-body h3 {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 500;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.blog-post-body h2 {
+  margin: 1.6rem 0 0.85rem;
+  padding-bottom: 0.35rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(200, 135, 74, 0.45);
+}
+
+.blog-post-body h2:first-child {
+  margin-top: 0;
+}
+
+.blog-post-body h3 {
+  margin: 1.25rem 0 0.7rem;
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  line-height: 1.55;
+}
+
+.blog-post-body h3:first-child {
+  margin-top: 0;
+}
+
+.blog-post-body blockquote {
+  margin: 0 0 1.15rem;
+  padding: 0.85rem 1rem 0.85rem 1.05rem;
+  background-color: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+.blog-post-body blockquote p {
+  margin: 0 0 0.65rem;
+}
+
+.blog-post-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-post-body blockquote:last-child {
+  margin-bottom: 0;
 }
 
 .work-detail__body figure {
@@ -2425,9 +2451,7 @@ button.blog-category-link {
 }
 
 .blog-entry-link {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
+  display: block;
   padding: 1.8rem 0;
   color: var(--text);
 }
@@ -2492,34 +2516,11 @@ button.blog-category-link {
   line-height: 1.7;
 }
 
-.blog-entry-eyecatch {
-  flex-shrink: 0;
-  width: 200px;
-  margin: 0;
-}
-
-.blog-entry-image,
-.blog-eyecatch-placeholder {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.blog-eyecatch-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--accent-light);
-  color: #c9a07a;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-}
-
 /* ブログ詳細（CMS生成）：元画像の縦横比を維持し、本文幅を超えない */
+.blog-post-thumb,
 .blog-post-thumb[hidden] {
   display: none !important;
+  margin: 0;
 }
 
 .blog-post-figure {
@@ -2570,11 +2571,6 @@ button.blog-category-link {
   color: var(--text-muted);
 }
 
-.blog-post-thumb {
-  margin: 1.2rem 0 0;
-}
-
-.blog-post-thumb,
 .blog-post-body img,
 .blog-post-figure img {
   display: block;
@@ -3193,29 +3189,8 @@ button.blog-category-link {
   }
 
   .blog-entry-link {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "info"
-      "eyecatch";
-    align-items: start;
-    gap: 0.9rem;
+    display: block;
     padding: 1.5rem 0;
-  }
-
-  .blog-entry-info {
-    grid-area: info;
-  }
-
-  .blog-entry-eyecatch {
-    grid-area: eyecatch;
-    width: 100%;
-  }
-
-  .blog-entry-image,
-  .blog-eyecatch-placeholder {
-    width: 100%;
-    height: auto;
   }
 
   .blog-entry-title {
@@ -3228,29 +3203,8 @@ button.blog-category-link {
   }
 
   .home-blog-entry-link {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "info"
-      "eyecatch";
-    align-items: start;
-    gap: 0.7rem;
+    display: block;
     padding: 1rem 0;
-  }
-
-  .home-blog-entry-info {
-    grid-area: info;
-  }
-
-  .home-blog-entry-eyecatch {
-    grid-area: eyecatch;
-    width: 100%;
-  }
-
-  .home-blog-entry-image,
-  .home-blog-eyecatch-placeholder {
-    width: 100%;
-    height: auto;
   }
 
   .home-blog-entry-title {
