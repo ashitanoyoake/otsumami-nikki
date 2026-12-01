@@ -95,25 +95,28 @@
   }
 
   /**
-   * @param {unknown[]} classifiedPosts
+   * 専用ページの表示対象。
+   * 「すべて」は未分類・分類済みの両方。「個別カテゴリー」はそのカテゴリーに分類された投稿だけ。
+   * 渡された配列の順序（instagram.json の新しい順）を維持する。
+   * @param {unknown[]} posts
    * @param {{ assignments: Record<string, string> } | null | undefined} classifications
    * @param {string} categoryId
    * @returns {unknown[]}
    */
-  function selectPostsForCategory(classifiedPosts, classifications, categoryId) {
-    if (!Array.isArray(classifiedPosts)) {
+  function selectPostsForCategory(posts, classifications, categoryId) {
+    if (!Array.isArray(posts)) {
       return [];
     }
 
     if (!categoryId || categoryId === "all") {
-      return classifiedPosts;
+      return posts;
     }
 
     if (!classifications || !classifications.assignments) {
       return [];
     }
 
-    return classifiedPosts.filter((post) => {
+    return posts.filter((post) => {
       if (!post || post.id == null) {
         return false;
       }

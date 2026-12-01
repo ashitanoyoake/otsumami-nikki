@@ -111,19 +111,42 @@ function main() {
   });
   const navCategories = visibleCategories(withHidden);
   assert(navCategories.map((item) => item.id).join(",") === "c1,c2", "ナビは categories 配列順で未分類を除く");
+  const allPosts = selectPostsForCategory(existingPosts, parsed, "all");
+  assert(allPosts.length === existingPosts.length, "すべて は未分類・分類済みの両方");
+  assert(String(allPosts[0].id) === firstId, "すべて も JSON の新しい順");
   assert(
-    selectPostsForCategory(selected, parsed, "all").length === 2,
-    "すべて は分類済み全件",
+    allPosts.some((post) => String(post.id) === secondId),
+    "すべて に未分類投稿が含まれる",
   );
   assert(
-    selectPostsForCategory(selected, parsed, "c1").map((post) => String(post.id)).join(",") === firstId,
+    selectPostsForCategory(existingPosts, parsed, "c1").map((post) => String(post.id)).join(",") === firstId,
     "選択カテゴリーの投稿だけ残す",
   );
-  assert(selectPostsForCategory(selected, parsed, "c2").length === 1, "別カテゴリーも絞り込める");
-  assert(selectPostsForCategory(selected, parsed, "empty").length === 0, "投稿0件のカテゴリーは空配列");
+  assert(selectPostsForCategory(existingPosts, parsed, "c2").length === 1, "別カテゴリーも絞り込める");
+  assert(selectPostsForCategory(existingPosts, parsed, "empty").length === 0, "投稿0件のカテゴリーは空配列");
   assert(
-    selectPostsForCategory(selected, parsed, "all").every((post) => isClassifiedPost(post, parsed)),
-    "すべて にも未分類は混入しない",
+    selectPostsForCategory(existingPosts, parsed, "c1").every((post) => isClassifiedPost(post, parsed)),
+    "個別カテゴリーに未分類は混入しない",
+  );
+  assert(
+    !selectPostsForCategory(existingPosts, parsed, "c1").some((post) => String(post.id) === secondId),
+    "未分類は個別カテゴリーに出ない",
+  );
+
+  const afterClassify = parseClassifications({
+    categories: parsed.categories,
+    assignments: {
+      ...parsed.assignments,
+      [secondId]: "c1",
+    },
+  });
+  assert(
+    selectPostsForCategory(existingPosts, afterClassify, "c1").some((post) => String(post.id) === secondId),
+    "後から分類すると該当カテゴリーに出る",
+  );
+  assert(
+    String(selectPostsForCategory(existingPosts, afterClassify, "all")[0].id) === firstId,
+    "分類しても投稿順は変わらない",
   );
 
   const listed = slicePage(selected, 1);
@@ -212,15 +235,18 @@ function main() {
   assert(shouldShowPagination(dailyOnly.length) === false, "1ページしかないカテゴリーはページネーションなし");
   assert(slicePage(daily, 1)[0].id === "p1" && slicePage(daily, 1)[11].id === "p12", "すべてへ戻しても先頭12件から");
 
-  const mixed = selectClassifiedPosts(
-    [...thirteen, { id: secondId }],
-    parseClassifications({
-      categories: [{ id: "c1", name: "日常" }],
-      assignments: Object.fromEntries(thirteen.map((post) => [post.id, "c1"])),
-    }),
-  );
-  assert(mixed.every((post) => String(post.id) !== secondId), "ページング対象に未分類は混入しない");
-  assert(slicePage(mixed, 2).every((post) => String(post.id) !== secondId), "2ページ目にも未分類は混入しない");
+  const mixedSource = [...thirteen, { id: secondId }];
+  const mixedClassifications = parseClassifications({
+    categories: [{ id: "c1", name: "日常" }],
+    assignments: Object.fromEntries(thirteen.map((post) => [post.id, "c1"])),
+  });
+  const mixedAll = selectPostsForCategory(mixedSource, mixedClassifications, "all");
+  assert(mixedAll.length === 14, "すべて のページング対象は未分類を含む");
+  assert(String(mixedAll[13].id) === secondId, "未分類も JSON 順の位置を保つ");
+  assert(pageCount(mixedAll.length) === 2, "未分類込みの件数でページ数を出す");
+  const mixedCategory = selectPostsForCategory(mixedSource, mixedClassifications, "c1");
+  assert(mixedCategory.every((post) => String(post.id) !== secondId), "個別カテゴリーのページングに未分類は混入しない");
+  assert(slicePage(mixedCategory, 2).every((post) => String(post.id) !== secondId), "個別カテゴリー2ページ目にも未分類は混入しない");
 
   const beyondListed = resolveDirectPost("p13", thirteenFirst, thirteen);
   assert(beyondListed.listedIndex === -1, "他ページの分類済みは listedIndex にしない");
@@ -245,13 +271,23 @@ function main() {
     JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", "instagram-classifications.json"), "utf8")),
   );
   const liveClassified = selectClassifiedPosts(existingPosts, liveClassifications);
+  const liveAll = selectPostsForCategory(existingPosts, liveClassifications, ALL_CATEGORY_FILTER);
   const liveCounts = Object.fromEntries(
     (liveClassifications ? visibleCategories(liveClassifications) : []).map((category) => [
       category.id,
-      selectPostsForCategory(liveClassified, liveClassifications, category.id).length,
+      selectPostsForCategory(existingPosts, liveClassifications, category.id).length,
     ]),
   );
-  assert(pageCount(liveClassified.length) === Math.ceil(liveClassified.length / 12), "本番のすべて のページ数は件数から計算できる");
+  assert(liveAll.length === existingPosts.length, "本番のすべて は未分類を含む全件");
+  assert(
+    liveAll.length >= liveClassified.length,
+    "本番のすべて は分類済み件数以上",
+  );
+  assert(pageCount(liveAll.length) === Math.ceil(liveAll.length / 12), "本番のすべて のページ数は表示対象件数から計算できる");
+  assert(
+    String(liveAll[0].id) === String(existingPosts[0].id),
+    "本番のすべて の先頭は JSON の最新投稿",
+  );
   Object.values(liveCounts).forEach((count) => {
     assert(
       shouldShowPagination(count) === count > 12,
@@ -262,9 +298,19 @@ function main() {
   const galleryJs = fs.readFileSync(path.join(REPO_ROOT, "js", "instagram-gallery.js"), "utf8");
   const instagramHtml = fs.readFileSync(path.join(REPO_ROOT, "instagram.html"), "utf8");
   const indexHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const styleCss = fs.readFileSync(path.join(REPO_ROOT, "style.css"), "utf8");
 
   assert(galleryJs.includes("if (isHomeGallery)"), "ホーム分岐を維持している");
   assert(galleryJs.includes("isHomeGallery && index === 0"), "NEWバッジはホーム先頭だけ");
+  assert(styleCss.includes("width: 3.66rem;"), "ホームPCのNEWバッジは約1.2倍");
+  assert(styleCss.includes("width: 2.58rem;"), "ホームSPのNEWバッジは約1.2倍");
+  assert(
+    styleCss.includes(".home-instagram [data-instagram-gallery],") && styleCss.includes("overflow: visible;"),
+    "ホーム絵日記はバッジをクリップしない",
+  );
+  assert(styleCss.includes(".instagram-gallery-thumb {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;"), "画像のクリッピングは維持する");
+  assert(indexHtml.includes("style.css?v=31"), "ホームCSSキャッシュを更新する");
+  assert(instagramHtml.includes("style.css?v=31"), "絵日記ページのCSSキャッシュを更新する");
   assert(galleryJs.includes("CLASSIFICATIONS_URL"), "Instagramページは分類JSONを読む");
   assert(
     galleryJs.includes("if (isHomeGallery)") && galleryJs.includes("return;") && galleryJs.includes("loadClassifications"),
@@ -293,6 +339,13 @@ function main() {
     galleryJs.includes("if (isHomeGallery)") && galleryJs.includes("validPosts.slice(0, displayLimit)"),
     "ホームは従来どおり displayLimit 件だけ出す",
   );
+  assert(
+    galleryJs.includes("selectPostsForCategory(validPosts, classificationsData, currentCategoryFilter)"),
+    "専用ページは validPosts を表示対象にする",
+  );
+  assert(!galleryJs.includes("selectClassifiedPosts("), "専用ページの一覧は分類済みだけで切らない");
+  assert(indexHtml.includes("instagram-gallery.js?v=10"), "ホームのギャラリーキャッシュを更新する");
+  assert(instagramHtml.includes("instagram-gallery.js?v=10"), "絵日記ページのギャラリーキャッシュを更新する");
   assert(!galleryJs.includes("appendListingCtaCard"), "CTAカード生成は使わない");
 
   console.log(`Instagram classification tests: ${passed} passed, ${failed} failed`);

@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const {
   parseBlogCategoriesDocument,
   resolveVisibleBlogCategories,
@@ -107,6 +109,18 @@ async function runOtsumamiBlogCategoryCases() {
     return { ok: true, status: 200, json: async () => CANONICAL };
   }, "https://otsumaminikki.com/blog.html");
   assert(loaded && loaded.join("/") === "日々のこと/お仕事/イラスト", "loader returns canonical names");
+
+  const blogListJs = fs.readFileSync(path.join(__dirname, "blog-list.js"), "utf8");
+  const indexHtml = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const blogHtml = fs.readFileSync(path.join(__dirname, "..", "blog.html"), "utf8");
+  const styleCss = fs.readFileSync(path.join(__dirname, "..", "style.css"), "utf8");
+  assert(!blogListJs.includes("-arrow"), "blog cards do not render a side arrow");
+  assert(blogListJs.includes("link.href = post.href"), "blog cards stay linked to the detail page");
+  assert(!styleCss.includes("blog-entry-arrow") && !styleCss.includes("home-blog-entry-arrow"), "blog card arrow CSS is removed");
+  assert(indexHtml.includes('href="blog.html"'), "home more link stays blog.html");
+  assert(indexHtml.includes("もっと見る →"), "home more-link arrow remains");
+  assert(blogHtml.includes("blog-list.js?v=1") && indexHtml.includes("blog-list.js?v=1"), "blog-list cache query is updated");
+  assert(indexHtml.includes("style.css?v=31") && blogHtml.includes("style.css?v=31"), "CSS cache stays v31");
 
   console.log("otsumami blog category cases: all passed");
 }

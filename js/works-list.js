@@ -189,7 +189,11 @@
     messageEl.hidden = true;
     messageEl.textContent = "";
 
-    works.slice(0, HOME_LIMIT).forEach((work) => {
+    const homeWorks = window.CmsLists.selectHomeWorks
+      ? window.CmsLists.selectHomeWorks(works, HOME_LIMIT)
+      : works.slice(-HOME_LIMIT);
+
+    homeWorks.forEach((work) => {
       homeRoot.appendChild(createHomeWorkItem(work));
     });
   }

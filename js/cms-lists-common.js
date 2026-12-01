@@ -203,26 +203,79 @@
   }
 
   /**
-   * @param {{ publishDate?: string, slug?: string, title?: string }} a
-   * @param {{ publishDate?: string, slug?: string, title?: string }} b
-   * @returns {number}
+   * @param {unknown} value
+   * @returns {string}
    */
-  function compareWorksNewestFirst(a, b) {
-    const dateA = a.publishDate || "";
-    const dateB = b.publishDate || "";
-
-    if (dateA !== dateB) {
-      return dateB.localeCompare(dateA);
+  function normalizePublishDateKey(value) {
+    if (typeof value !== "string") {
+      return "";
     }
 
-    const slugA = a.slug || "";
-    const slugB = b.slug || "";
+    const trimmed = value.trim();
+    return DATE_PATTERN.test(trimmed) ? trimmed : "";
+  }
 
-    if (slugA !== slugB) {
-      return slugA.localeCompare(slugB);
+  /**
+   * 公開日の古い順。同一日は works-index.json の後ろほど先（配列順の安定キー。登録時刻フィールドはない）。
+   * 更新日時は使わない。不正・欠損の公開日は最古扱い。
+   * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} a
+   * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} b
+   * @returns {number}
+   */
+  function compareWorksOldestFirst(a, b) {
+    const dateA = normalizePublishDateKey(a.publishDate);
+    const dateB = normalizePublishDateKey(b.publishDate);
+
+    if (dateA !== dateB) {
+      if (!dateA) {
+        return -1;
+      }
+
+      if (!dateB) {
+        return 1;
+      }
+
+      return dateA.localeCompare(dateB);
+    }
+
+    const indexA = Number.isInteger(a.sourceIndex) ? a.sourceIndex : 0;
+    const indexB = Number.isInteger(b.sourceIndex) ? b.sourceIndex : 0;
+
+    if (indexA !== indexB) {
+      return indexB - indexA;
+    }
+
+    const slugCmp = (a.slug || "").localeCompare(b.slug || "", "ja");
+
+    if (slugCmp !== 0) {
+      return slugCmp;
     }
 
     return (a.title || "").localeCompare(b.title || "", "ja");
+  }
+
+  /**
+   * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} a
+   * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} b
+   * @returns {number}
+   */
+  function compareWorksNewestFirst(a, b) {
+    return compareWorksOldestFirst(b, a);
+  }
+
+  /**
+   * 古い順の配列から最新N件を取り、その中では古い順のまま返す。
+   * @param {unknown[]} works
+   * @param {number} [limit]
+   * @returns {unknown[]}
+   */
+  function selectHomeWorks(works, limit) {
+    if (!Array.isArray(works) || works.length === 0) {
+      return [];
+    }
+
+    const size = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : 3;
+    return works.slice(-size);
   }
 
   /**
@@ -331,14 +384,14 @@
       const normalized = normalizeWorkEntry(entry);
 
       if (normalized) {
-        items.push(normalized);
+        items.push({ ...normalized, sourceIndex: index });
         return;
       }
 
       console.warn("[works-list] skipped invalid index entry", index, entry);
     });
 
-    return items.slice().sort(compareWorksNewestFirst);
+    return items.slice().sort(compareWorksOldestFirst);
   }
 
   /**
@@ -397,7 +450,9 @@
     parsePostsIndex,
     parseWorksIndex,
     normalizeWorkEntry,
+    compareWorksOldestFirst,
     compareWorksNewestFirst,
+    selectHomeWorks,
   };
 
   global.CmsLists = api;

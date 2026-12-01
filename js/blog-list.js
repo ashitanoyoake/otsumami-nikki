@@ -108,12 +108,6 @@
       link.appendChild(figure);
     }
 
-    const arrow = document.createElement("span");
-    arrow.className = `${options.classPrefix}-arrow`;
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "→";
-    link.appendChild(arrow);
-
     article.appendChild(link);
     return article;
   }

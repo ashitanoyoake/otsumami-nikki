@@ -1,7 +1,7 @@
 /**
  * Instagram ギャラリー表示・モーダル
  * data/instagram.json を読み、instagram.html（12件ページネーション）とホーム（最大3件）で共用する。
- * ホームは分類JSONを使わず最新N件。Instagramページは分類済み投稿だけを一覧表示する。
+ * ホームは分類JSONを使わず最新N件。Instagramページの「すべて」は未分類も含む全件。
  * 左右操作は投稿間ではなく、1投稿内の画像送りに使う。
  */
 (function () {
@@ -66,8 +66,6 @@
     return item.media_url || item.thumbnail_url || "";
   }
 
-  /** @type {InstagramPost[]} */
-  let classifiedPosts = [];
   /** @type {InstagramPost[]} */
   let filteredPosts = [];
   /** @type {InstagramPost[]} */
@@ -375,8 +373,8 @@
   function renderVisiblePosts(options) {
     const Classifications = window.InstagramClassifications;
     filteredPosts = Classifications
-      ? Classifications.selectPostsForCategory(classifiedPosts, classificationsData, currentCategoryFilter)
-      : [];
+      ? Classifications.selectPostsForCategory(validPosts, classificationsData, currentCategoryFilter)
+      : validPosts;
     currentPage = Classifications
       ? Classifications.clampPage(currentPage, filteredPosts.length, ARCHIVE_PAGE_SIZE)
       : 1;
@@ -868,28 +866,15 @@
       }
 
       const classifications = await loadClassifications();
-      if (!classifications) {
-        classifiedPosts = [];
-        filteredPosts = [];
-        listedPosts = [];
-        posts = [];
-        classificationsData = null;
-        currentPage = 1;
-        hideCategoryNav();
-        showMessage(EMPTY_MESSAGE);
-        openPostFromQuery();
-        return;
-      }
-
-      const Classifications = window.InstagramClassifications;
       classificationsData = classifications;
-      classifiedPosts = Classifications
-        ? Classifications.selectClassifiedPosts(validPosts, classifications)
-        : [];
       const urlState = readUrlState();
       currentCategoryFilter = urlState.category;
       currentPage = urlState.page;
-      renderCategoryNav(classifications);
+      if (classifications) {
+        renderCategoryNav(classifications);
+      } else {
+        hideCategoryNav();
+      }
       renderVisiblePosts({ skipUrl: true });
       if (urlState.post) {
         openPostFromQuery(urlState.post);

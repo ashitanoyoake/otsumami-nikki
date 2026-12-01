@@ -1,4 +1,13 @@
-const { parseWorksIndex, normalizeWorkEntry, compareWorksNewestFirst } = require("./cms-lists-common.js");
+const fs = require("fs");
+const path = require("path");
+const {
+  parseWorksIndex,
+  parsePostsIndex,
+  normalizeWorkEntry,
+  compareWorksNewestFirst,
+  compareWorksOldestFirst,
+  selectHomeWorks,
+} = require("./cms-lists-common.js");
 
 function assert(condition, name) {
   if (!condition) {
@@ -6,6 +15,10 @@ function assert(condition, name) {
   }
 
   console.log(`PASS ${name}`);
+}
+
+function slugs(works) {
+  return works.map((work) => work.slug).join("/");
 }
 
 function runCmsListsCommonCases() {
@@ -29,18 +42,94 @@ function runCmsListsCommonCases() {
   assert(normalizeWorkEntry({ title: "画像なし", slug: "no-image" }).imageSrc === null, "missing image stays null");
 
   const sorted = parseWorksIndex([
-    { title: "古い", slug: "old", publishDate: "2025-01-01" },
-    { title: "新しい", slug: "new", publishDate: "2026-05-01" },
-    { title: "同じ日B", slug: "same-b", publishDate: "2026-02-01" },
-    { title: "同じ日A", slug: "same-a", publishDate: "2026-02-01" },
+    { title: "④", slug: "four", publishDate: "2026-05-01" },
+    { title: "③", slug: "three", publishDate: "2026-02-01" },
+    { title: "②", slug: "two", publishDate: "2026-02-01" },
+    { title: "①", slug: "one", publishDate: "2026-01-01" },
     { title: "下書き", slug: "hidden", status: "draft", publishDate: "2026-12-01" },
   ]);
 
-  assert(sorted.map((work) => work.slug).join("/") === "new/same-a/same-b/old", "newest first, slug tie-break");
+  assert(slugs(sorted) === "one/two/three/four", "oldest first, same-day uses index file order reversed");
   assert(sorted.every((work) => work.slug !== "hidden"), "drafts are excluded from the sorted list");
+  assert(slugs(selectHomeWorks(sorted, 3)) === "two/three/four", "home takes newest 3 then keeps oldest-first");
 
-  const order = compareWorksNewestFirst({ publishDate: "2026-01-02", slug: "a" }, { publishDate: "2026-01-01", slug: "b" });
-  assert(order < 0, "newer date sorts first");
+  const one = parseWorksIndex([{ title: "①", slug: "one", publishDate: "2026-01-01" }]);
+  assert(slugs(selectHomeWorks(one, 3)) === "one", "1 published work is shown on home");
+
+  const two = parseWorksIndex([
+    { title: "②", slug: "two", publishDate: "2026-02-01" },
+    { title: "①", slug: "one", publishDate: "2026-01-01" },
+  ]);
+  assert(slugs(selectHomeWorks(two, 3)) === "one/two", "2 published works stay oldest-first on home");
+
+  const three = parseWorksIndex([
+    { title: "③", slug: "three", publishDate: "2026-03-01" },
+    { title: "②", slug: "two", publishDate: "2026-02-01" },
+    { title: "①", slug: "one", publishDate: "2026-01-01" },
+  ]);
+  assert(slugs(selectHomeWorks(three, 3)) === "one/two/three", "3 published works stay oldest-first on home");
+
+  const five = parseWorksIndex([
+    { title: "⑤", slug: "five", publishDate: "2026-05-01" },
+    { title: "④", slug: "four", publishDate: "2026-04-01" },
+    { title: "③", slug: "three", publishDate: "2026-03-01" },
+    { title: "②", slug: "two", publishDate: "2026-02-01" },
+    { title: "①", slug: "one", publishDate: "2026-01-01" },
+  ]);
+  assert(slugs(five) === "one/two/three/four/five", "list keeps all works oldest-first after a new work");
+  assert(slugs(selectHomeWorks(five, 3)) === "three/four/five", "home becomes ③④⑤ after ⑤ is added");
+
+  const updated = parseWorksIndex([
+    { title: "④改", slug: "four", publishDate: "2026-05-01", updatedAt: "2026-12-31T00:00:00.000Z" },
+    { title: "③", slug: "three", publishDate: "2026-02-01", updatedAt: "2026-01-01T00:00:00.000Z" },
+    { title: "②", slug: "two", publishDate: "2026-02-01", updatedAt: "2099-01-01T00:00:00.000Z" },
+    { title: "①", slug: "one", publishDate: "2026-01-01", updatedAt: "2099-01-01T00:00:00.000Z" },
+  ]);
+  assert(slugs(updated) === "one/two/three/four", "updatedAt does not change list order");
+  assert(slugs(selectHomeWorks(updated, 3)) === "two/three/four", "updatedAt does not change home order");
+
+  const missingDate = parseWorksIndex([
+    { title: "日付あり", slug: "dated", publishDate: "2026-02-01" },
+    { title: "欠損", slug: "missing", publishDate: "" },
+    { title: "不正", slug: "bad", publishDate: "not-a-date" },
+  ]);
+  assert(slugs(missingDate) === "bad/missing/dated", "invalid dates sort as oldest and stay stable by source index");
+  assert(slugs(selectHomeWorks(missingDate, 3)) === "bad/missing/dated", "home still shows 3 including invalid dates when that is all");
+
+  const datedWinsHome = parseWorksIndex([
+    { title: "新", slug: "new", publishDate: "2026-05-01" },
+    { title: "中", slug: "mid", publishDate: "2026-04-01" },
+    { title: "古", slug: "old", publishDate: "2026-03-01" },
+    { title: "欠損", slug: "missing" },
+  ]);
+  assert(slugs(selectHomeWorks(datedWinsHome, 3)) === "old/mid/new", "home latest 3 ignore missing dates when dated works exist");
+
+  assert(selectHomeWorks([], 3).length === 0, "0 published works stay empty");
+  assert(parseWorksIndex([]).length === 0, "empty index parses to empty list");
+
+  const order = compareWorksOldestFirst({ publishDate: "2026-01-01", slug: "a" }, { publishDate: "2026-01-02", slug: "b" });
+  assert(order < 0, "older date sorts first");
+  assert(compareWorksNewestFirst({ publishDate: "2026-01-02", slug: "a" }, { publishDate: "2026-01-01", slug: "b" }) < 0, "newest-first helper still exists");
+
+  const commonJs = fs.readFileSync(path.join(__dirname, "cms-lists-common.js"), "utf8");
+  assert(!commonJs.includes(".updatedAt") && !commonJs.includes('["updatedAt"]'), "sort code does not read updatedAt");
+
+  const live = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "works", "works-index.json"), "utf8"));
+  const liveSorted = parseWorksIndex(live);
+  assert(
+    slugs(liveSorted) === "テストタイトル/テストタイトル②/テストタイトル③/テストタイトル④",
+    "live 4 works list oldest-first",
+  );
+  assert(
+    slugs(selectHomeWorks(liveSorted, 3)) === "テストタイトル②/テストタイトル③/テストタイトル④",
+    "live 4 works home is ②③④",
+  );
+
+  const posts = parsePostsIndex([
+    { title: "後", slug: "later", publishDate: "2026-12-01", excerpt: "a" },
+    { title: "先", slug: "earlier", publishDate: "2026-11-30", excerpt: "b" },
+  ]);
+  assert(posts.map((post) => post.slug).join("/") === "later/earlier", "blog index order is unchanged");
 
   console.log("otsumami cms lists common cases: all passed");
 }
