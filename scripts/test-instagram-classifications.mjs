@@ -309,8 +309,8 @@ function main() {
     "ホーム絵日記はバッジをクリップしない",
   );
   assert(styleCss.includes(".instagram-gallery-thumb {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;"), "画像のクリッピングは維持する");
-  assert(indexHtml.includes("style.css?v=48"), "ホームCSSキャッシュを更新する");
-  assert(instagramHtml.includes("style.css?v=48"), "絵日記ページのCSSキャッシュを更新する");
+  assert(indexHtml.includes("style.css?v=53"), "ホームCSSキャッシュを更新する");
+  assert(instagramHtml.includes("style.css?v=53"), "絵日記ページのCSSキャッシュを更新する");
   assert(galleryJs.includes("CLASSIFICATIONS_URL"), "Instagramページは分類JSONを読む");
   assert(
     galleryJs.includes("if (isHomeGallery)") && galleryJs.includes("return;") && galleryJs.includes("loadClassifications"),

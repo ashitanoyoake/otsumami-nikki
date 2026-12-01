@@ -19,6 +19,15 @@
   --stitch: var(--stitch-width) var(--stitch-style) var(--stitch-color);
 }
 
+@keyframes nav-close-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 body {
   margin: 0;
   background-color: #ffffff;
@@ -702,6 +711,10 @@ html.js .page-deco .deco-placeholder {
 
   .stamp-lightbox {
     transition: none;
+  }
+
+  html.js .site-header.is-nav-open.is-nav-closing nav {
+    animation: none;
   }
 }
 
@@ -2919,10 +2932,22 @@ button.blog-category-link {
 
   html.js .site-header.is-nav-open nav {
     display: block;
+    opacity: 1;
   }
 
-  body.is-nav-open {
+  html.js .site-header.is-nav-open.is-nav-closing nav {
+    display: block;
+    pointer-events: none;
+    animation: nav-close-fade 0.35s ease-out forwards;
+  }
+
+  body.is-nav-open,
+  body.is-nav-closing {
     overflow: hidden;
+  }
+
+  html.js body.is-nav-closing > *:not(.site-header) {
+    pointer-events: none;
   }
 
   .site-header nav ul {
