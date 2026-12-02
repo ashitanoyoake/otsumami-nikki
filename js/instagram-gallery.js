@@ -21,6 +21,7 @@
   const isWorksPrGallery = galleryRoot.getAttribute("data-instagram-source") === "pr";
   const postKindLabel = galleryRoot.getAttribute("data-instagram-item-label") || "絵日記投稿";
   const NEW_BADGE_SRC = new URL("images/ui/new-badge.png", window.location.href).href;
+  const WORKS_PREVIEW_DIR = "data/instagram/.local-preview";
 
   if (!gridEl || !messageEl) return;
 
@@ -87,6 +88,7 @@
   let currentSlide = 0;
   /** @type {HTMLElement | null} */
   let lastFocusedElement = null;
+  let modalScrollY = 0;
 
   const modalParts = modalEl
     ? {
@@ -153,9 +155,48 @@
     return getPostSlides(post).length > 1 || post.media_type === "CAROUSEL_ALBUM";
   }
 
+  /**
+   * @returns {boolean}
+   */
+  function isLocalPreviewHost() {
+    const host = window.location.hostname;
+    return host === "127.0.0.1" || host === "localhost";
+  }
+
+  /**
+   * localhost の確認用件数。URL の fixture をページ送りでも残す。
+   * @returns {string | null}
+   */
+  function localFixtureCount() {
+    if (!isLocalPreviewHost()) {
+      return null;
+    }
+    const raw = new URLSearchParams(window.location.search).get("fixture");
+    return raw && /^\d+$/.test(raw) ? raw : null;
+  }
+
+  /**
+   * @param {string} search
+   * @returns {string}
+   */
+  function withLocalFixture(search) {
+    const fixture = localFixtureCount();
+    if (!fixture) {
+      return search;
+    }
+    const params = new URLSearchParams(String(search || "").replace(/^\?/, ""));
+    params.set("fixture", fixture);
+    const query = params.toString();
+    return query ? `?${query}` : "";
+  }
+
   function hidePagination() {
     const navEl = galleryRoot.querySelector(".instagram-pagination");
     const listEl = galleryRoot.querySelector(".instagram-pagination-list");
+    if (window.InstagramClassifications && window.InstagramClassifications.renderArchivePagination) {
+      window.InstagramClassifications.renderArchivePagination(navEl, listEl, 1, 0, ARCHIVE_PAGE_SIZE);
+      return;
+    }
     if (navEl instanceof HTMLElement) {
       navEl.hidden = true;
     }
@@ -198,11 +239,11 @@
     const postId = options && Object.prototype.hasOwnProperty.call(options, "postId")
       ? options.postId
       : new URLSearchParams(window.location.search).get("post");
-    const search = Classifications.buildArchiveSearch({
+    const search = withLocalFixture(Classifications.buildArchiveSearch({
       category: currentCategoryFilter,
       page: currentPage,
       post: postId || null,
-    });
+    }));
     const nextUrl = `${window.location.pathname}${search}`;
     const currentUrl = `${window.location.pathname}${window.location.search}`;
     if (nextUrl === currentUrl) {
@@ -225,74 +266,12 @@
       return;
     }
 
-    if (!Classifications.shouldShowPagination(filteredPosts.length, ARCHIVE_PAGE_SIZE)) {
-      hidePagination();
+    if (Classifications.renderArchivePagination) {
+      Classifications.renderArchivePagination(navEl, listEl, currentPage, filteredPosts.length, ARCHIVE_PAGE_SIZE);
       return;
     }
 
-    const totalPages = Classifications.pageCount(filteredPosts.length, ARCHIVE_PAGE_SIZE);
-    const items = Classifications.paginationItems(currentPage, totalPages);
-    listEl.innerHTML = "";
-
-    /**
-     * @param {{ page?: number, label: string, current?: boolean, disabled?: boolean, ariaLabel?: string }} spec
-     */
-    function appendButton(spec) {
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "instagram-pagination-button";
-      button.textContent = spec.label;
-      if (spec.page) {
-        button.dataset.page = String(spec.page);
-      }
-      if (spec.current) {
-        button.classList.add("is-current");
-        button.setAttribute("aria-current", "page");
-      }
-      if (spec.disabled) {
-        button.disabled = true;
-      }
-      if (spec.ariaLabel) {
-        button.setAttribute("aria-label", spec.ariaLabel);
-      }
-      item.appendChild(button);
-      listEl.appendChild(item);
-    }
-
-    appendButton({
-      page: currentPage - 1,
-      label: "前へ",
-      disabled: currentPage <= 1,
-      ariaLabel: "前のページ",
-    });
-
-    items.forEach((entry) => {
-      if (entry === "ellipsis") {
-        const item = document.createElement("li");
-        item.className = "instagram-pagination-ellipsis";
-        item.setAttribute("aria-hidden", "true");
-        item.textContent = "…";
-        listEl.appendChild(item);
-        return;
-      }
-
-      appendButton({
-        page: entry,
-        label: String(entry),
-        current: entry === currentPage,
-        ariaLabel: `${entry}ページ目`,
-      });
-    });
-
-    appendButton({
-      page: currentPage + 1,
-      label: "次へ",
-      disabled: currentPage >= totalPages,
-      ariaLabel: "次のページ",
-    });
-
-    navEl.hidden = false;
+    hidePagination();
   }
 
   /**
@@ -476,6 +455,11 @@
 
   function scrollListingIntoView() {
     const target = galleryRoot.querySelector(".instagram-categories") || galleryRoot;
+    const Classifications = window.InstagramClassifications;
+    if (Classifications && Classifications.scrollArchiveListing) {
+      Classifications.scrollArchiveListing(target instanceof HTMLElement ? target : galleryRoot);
+      return;
+    }
     if (target instanceof HTMLElement) {
       target.scrollIntoView({ block: "start" });
     }
@@ -535,6 +519,7 @@
     lastFocusedElement = document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null;
+    modalScrollY = window.scrollY || document.documentElement.scrollTop || 0;
 
     updateModal(postIndex, 0);
     modalEl.hidden = false;
@@ -552,6 +537,7 @@
   function closeModal(options) {
     if (!modalEl) return;
 
+    const wasOpen = !modalEl.hidden;
     modalEl.hidden = true;
     modalEl.classList.remove("is-open");
     document.body.classList.remove("instagram-modal-open");
@@ -566,6 +552,10 @@
     if (lastFocusedElement) {
       lastFocusedElement.focus();
       lastFocusedElement = null;
+    }
+
+    if (wasOpen) {
+      window.scrollTo(0, modalScrollY);
     }
   }
 
@@ -839,20 +829,55 @@
     }
   }
 
+  /**
+   * @returns {Promise<{ posts: InstagramPost[], classifications: ReturnType<typeof loadClassifications> extends Promise<infer T> ? T : never } | null>}
+   */
+  async function loadWorksPreviewPayload() {
+    const Classifications = window.InstagramClassifications;
+    const fixture = localFixtureCount();
+    if (!isWorksPrGallery || !Classifications || fixture === null) {
+      return null;
+    }
+
+    try {
+      const url = new URL(`${WORKS_PREVIEW_DIR}/works-${fixture}.json`, window.location.href).href;
+      const response = await fetch(url, { cache: "no-cache" });
+      if (!response.ok) {
+        return null;
+      }
+      const payload = await response.json();
+      const posts = payload && Array.isArray(payload.posts) ? payload.posts : [];
+      return {
+        posts,
+        classifications: Classifications.parseClassifications(payload && payload.classifications),
+      };
+    } catch {
+      return null;
+    }
+  }
+
   async function init() {
     bindGalleryEvents();
     bindModalEvents();
     showMessage(LOADING_MESSAGE);
 
     try {
-      const response = await fetch(DATA_URL, { cache: "no-cache" });
-      if (!response.ok) {
-        showMessage(EMPTY_MESSAGE);
-        return;
+      const previewPayload = isHomeGallery ? null : await loadWorksPreviewPayload();
+      /** @type {{ posts?: unknown }} */
+      let data;
+
+      if (previewPayload) {
+        data = { posts: previewPayload.posts };
+      } else {
+        const response = await fetch(DATA_URL, { cache: "no-cache" });
+        if (!response.ok) {
+          showMessage(EMPTY_MESSAGE);
+          return;
+        }
+        data = await response.json();
       }
 
-      const data = await response.json();
-      if (!Array.isArray(data.posts) || data.posts.length === 0) {
+      if (!Array.isArray(data.posts) || (data.posts.length === 0 && !previewPayload)) {
         showMessage(EMPTY_MESSAGE);
         return;
       }
@@ -873,7 +898,9 @@
         return;
       }
 
-      const classifications = await loadClassifications();
+      const classifications = previewPayload
+        ? previewPayload.classifications
+        : await loadClassifications();
       classificationsData = classifications;
       const urlState = readUrlState();
       currentCategoryFilter = urlState.category;

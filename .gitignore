@@ -1,4 +1,7 @@
 .DS_Store
 .tmp-instagram-archive/
+data/posts/.local-preview/
+images/posts/.local-preview/
+data/instagram/.local-preview/
 images/instagram/posts/*.tmp
 images/instagram/posts/*.part

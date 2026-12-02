@@ -116,10 +116,11 @@ async function runOtsumamiBlogCategoryCases() {
   const styleCss = fs.readFileSync(path.join(__dirname, "..", "style.css"), "utf8");
   assert(!blogListJs.includes("-arrow"), "blog cards do not render a side arrow");
   assert(blogListJs.includes("link.href = post.href"), "blog cards stay linked to the detail page");
-  assert(!blogListJs.includes("eyecatch") && !blogListJs.includes("imageSrc"), "blog cards never render an eyecatch image");
+  assert(blogListJs.includes("attachPostThumb(link, post.imageSrc, options.classPrefix)"), "blog cards reuse imageSrc for list thumbnails");
+  assert(!blogListJs.includes("eyecatch"), "blog cards do not use the old eyecatch markup");
   assert(!styleCss.includes("blog-entry-arrow") && !styleCss.includes("home-blog-entry-arrow"), "blog card arrow CSS is removed");
   assert(!styleCss.includes("blog-entry-eyecatch") && !styleCss.includes("home-blog-entry-eyecatch"), "blog list eyecatch CSS is removed");
-  assert(!styleCss.includes("blog-entry-image") && !styleCss.includes("home-blog-entry-image"), "blog list image CSS is removed");
+  assert(styleCss.includes(".blog-entry-image {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;") && styleCss.includes(".home-blog-entry-image {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;"), "blog list thumbs keep the whole image with contain");
   assert(styleCss.includes(".blog-post-body img") && styleCss.includes(".blog-post-figure"), "blog detail body images keep their CSS");
   assert(styleCss.includes(".blog-post-body h2") && styleCss.includes("border-bottom: 1px solid rgba(200, 135, 74, 0.45)"), "blog detail h2 has a light orange underline");
   assert(styleCss.includes(".blog-post-body blockquote") && styleCss.includes("border-left: 3px solid var(--accent)"), "blog detail quotes have a left accent line");
@@ -133,9 +134,9 @@ async function runOtsumamiBlogCategoryCases() {
   assert(indexHtml.includes('href="blog.html"'), "home more link stays blog.html");
   assert(indexHtml.includes(">もっと見る</a>"), "home more-link text stays");
   assert(!indexHtml.includes("もっと見る →"), "home more-link has no decorative arrow");
-  assert(blogHtml.includes("blog-list.js?v=2") && indexHtml.includes("blog-list.js?v=2"), "blog-list cache query is updated");
-  assert(indexHtml.includes("style.css?v=54"), "home CSS cache stays v49");
-  assert(blogHtml.includes("style.css?v=54"), "blog CSS cache stays v49");
+  assert(blogHtml.includes("blog-list.js?v=4") && indexHtml.includes("blog-list.js?v=4"), "blog-list cache query is updated");
+  assert(indexHtml.includes("style.css?v=57"), "home CSS cache stays v57");
+  assert(blogHtml.includes("style.css?v=57"), "blog CSS cache stays v57");
 
   console.log("otsumami blog category cases: all passed");
 }

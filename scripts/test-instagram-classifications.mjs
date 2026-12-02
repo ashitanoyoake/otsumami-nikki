@@ -11,6 +11,7 @@ const require = createRequire(import.meta.url);
 const {
   ALL_CATEGORY_FILTER,
   ARCHIVE_PAGE_SIZE,
+  BLOG_PAGE_SIZE,
   parseClassifications,
   isClassifiedPost,
   selectClassifiedPosts,
@@ -31,6 +32,8 @@ const {
   paginationItems,
   parseArchiveSearch,
   buildArchiveSearch,
+  scrollArchiveListing,
+  renderArchivePagination,
 } = require("../js/instagram-classifications.js");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -173,6 +176,9 @@ function main() {
   );
 
   assert(ARCHIVE_PAGE_SIZE === 12, "1ページは12件");
+  assert(BLOG_PAGE_SIZE === 10, "ブログは1ページ10件");
+  assert(typeof scrollArchiveListing === "function", "一覧スクロール補助を共有する");
+  assert(typeof renderArchivePagination === "function", "ページ番号UIを共有する");
   assert(ALL_CATEGORY_FILTER === "all", "すべて の内部値は all");
   assert(normalizePage("foo") === 1, "不正pageは1へ補正");
   assert(normalizePage(0) === 1, "page=0 は1へ補正");
@@ -181,6 +187,24 @@ function main() {
 
   const ids = (posts) => posts.map((post) => String(post.id)).join(",");
   const makePosts = (count) => Array.from({ length: count }, (_, index) => ({ id: `p${index + 1}` }));
+
+  assert(pageCount(10, BLOG_PAGE_SIZE) === 1, "ブログ10件は1ページ");
+  assert(shouldShowPagination(10, BLOG_PAGE_SIZE) === false, "ブログ10件はページネーションなし");
+  assert(pageCount(11, BLOG_PAGE_SIZE) === 2, "ブログ11件は2ページ");
+  assert(shouldShowPagination(11, BLOG_PAGE_SIZE) === true, "ブログ11件はページネーションあり");
+  assert(slicePage(makePosts(11), 2, BLOG_PAGE_SIZE).length === 1, "ブログ11件の2ページ目は1件");
+  assert(pageOfPost([{ slug: "later" }, { slug: "earlier" }], "earlier", 1) === 2, "slugでもページ位置を求める");
+  assert(
+    buildArchiveSearch({ category: "日々のこと", page: 2, post: "abc" }) === "?category=%E6%97%A5%E3%80%85%E3%81%AE%E3%81%93%E3%81%A8&page=2&post=abc",
+    "category・page・postを共存させる",
+  );
+  assert(
+    parseArchiveSearch("?category=日々のこと&page=2&post=abc&fixture=25", { validCategoryIds: ["日々のこと"] }).category === "日々のこと"
+      && parseArchiveSearch("?category=日々のこと&page=2&post=abc&fixture=25", { validCategoryIds: ["日々のこと"] }).page === 2
+      && parseArchiveSearch("?category=日々のこと&page=2&post=abc&fixture=25", { validCategoryIds: ["日々のこと"] }).post === "abc",
+    "未知のfixtureパラメータを無視して既存の検索を読む",
+  );
+  assert(clampPage(99, 25, BLOG_PAGE_SIZE) === 3, "範囲外ページは末尾へ補正");
 
   const zero = makePosts(0);
   assert(slicePage(zero, 1).length === 0, "0件は0件表示");
@@ -371,14 +395,14 @@ function main() {
     "ホーム絵日記はバッジをクリップしない",
   );
   assert(styleCss.includes(".instagram-gallery-thumb {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;"), "画像のクリッピングは維持する");
-  assert(indexHtml.includes("style.css?v=54"), "ホームCSSキャッシュを更新する");
-  assert(instagramHtml.includes("style.css?v=54"), "絵日記ページのCSSキャッシュを更新する");
+  assert(indexHtml.includes("style.css?v=57"), "ホームCSSキャッシュを更新する");
+  assert(instagramHtml.includes("style.css?v=57"), "絵日記ページのCSSキャッシュを更新する");
   assert(galleryJs.includes("CLASSIFICATIONS_URL"), "Instagramページは分類JSONを読む");
   assert(
     galleryJs.includes("if (isHomeGallery)") && galleryJs.includes("return;") && galleryJs.includes("loadClassifications"),
     "ホーム経路と分類取得がある",
   );
-  assert(indexHtml.includes("instagram-classifications.js?v=6"), "ホームのお仕事は分類JSを読む");
+  assert(indexHtml.includes("instagram-classifications.js?v=7"), "ホームのお仕事は分類JSを読む");
   assert(indexHtml.includes('data-instagram-limit="3"'), "ホームの件数は3のまま");
   assert(!indexHtml.includes("instagram-pagination"), "ホームにページネーションを置かない");
   assert(!indexHtml.includes("instagram-load-more"), "ホームにサイト内もっと見るを置かない");
@@ -388,7 +412,7 @@ function main() {
   assert(!instagramHtml.includes("instagram-cta-card"), "SP専用CTAカードは削除する");
   assert(instagramHtml.includes("instagram-account-link"), "アカウントリンクは上部へ移す");
   assert(instagramHtml.includes("Instagram アカウントを見る"), "既存のアカウントCTA文言は残す");
-  assert(instagramHtml.includes("instagram-classifications.js?v=6"), "Instagramページは分類ヘルパーを読む");
+  assert(instagramHtml.includes("instagram-classifications.js?v=7"), "Instagramページは分類ヘルパーを読む");
   assert(instagramHtml.includes("instagram-categories"), "Instagramページにカテゴリーナビがある");
   assert(!indexHtml.includes("instagram-categories"), "ホームにカテゴリーナビを置かない");
   assert(galleryJs.includes("ALL_CATEGORY_FILTER"), "すべて は公開側で先頭に足す");
@@ -407,12 +431,12 @@ function main() {
     "専用ページは validPosts を表示対象にする",
   );
   assert(!galleryJs.includes("selectClassifiedPosts("), "専用ページの一覧は分類済みだけで切らない");
-  assert(indexHtml.includes("instagram-gallery.js?v=12"), "ホームのギャラリーキャッシュを更新する");
-  assert(instagramHtml.includes("instagram-gallery.js?v=12"), "絵日記ページのギャラリーキャッシュを更新する");
+  assert(indexHtml.includes("instagram-gallery.js?v=13"), "ホームのギャラリーキャッシュを更新する");
+  assert(instagramHtml.includes("instagram-gallery.js?v=13"), "絵日記ページのギャラリーキャッシュを更新する");
   assert(galleryJs.includes('data-instagram-source") === "pr"'), "お仕事ページは PR ソースで既存ギャラリーを再利用する");
   assert(galleryJs.includes("selectPrPosts"), "お仕事ギャラリーは PR 抽出を使う");
   const worksHtml = fs.readFileSync(path.join(REPO_ROOT, "works.html"), "utf8");
-  assert(worksHtml.includes("instagram-gallery.js?v=12"), "お仕事ページはギャラリーJSを読む");
+  assert(worksHtml.includes("instagram-gallery.js?v=13"), "お仕事ページはギャラリーJSを読む");
   assert(indexHtml.includes("works.html?post=") || fs.readFileSync(path.join(REPO_ROOT, "js", "works-list.js"), "utf8").includes("works.html?post="), "ホームお仕事は専用ページの ?post= へ渡す");
   assert(galleryJs.includes("instagram.html?post="), "ホーム絵日記のリンク先は変えない");
   assert(!galleryJs.includes("appendListingCtaCard"), "CTAカード生成は使わない");

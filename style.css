@@ -1121,7 +1121,9 @@ body.stamp-lightbox-open {
 }
 
 .home-blog-entry-link {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
   padding: 1.15rem 0;
   color: var(--text);
 }
@@ -1129,6 +1131,26 @@ body.stamp-lightbox-open {
 .home-blog-entry-link:hover {
   color: var(--text);
   text-decoration: none;
+}
+
+.home-blog-entry-thumb {
+  flex: 0 0 auto;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0;
+  padding: 0.2rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--stitch);
+  border-radius: 8px;
+  background-color: var(--accent-light);
+}
+
+.home-blog-entry-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .home-blog-entry-info {
@@ -1565,15 +1587,18 @@ body.instagram-modal-open {
    Instagram カテゴリー
    ======================================== */
 
-.instagram-categories {
+.instagram-categories,
+.blog-categories {
   margin: 0 0 1.8rem;
 }
 
-.instagram-categories[hidden] {
+.instagram-categories[hidden],
+.blog-categories[hidden] {
   display: none;
 }
 
-.instagram-category-list {
+.instagram-category-list,
+.blog-category-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1583,7 +1608,8 @@ body.instagram-modal-open {
   padding: 0;
 }
 
-.instagram-category-link {
+.instagram-category-link,
+.blog-category-link {
   display: inline-block;
   padding: 0.18rem 0.8rem;
   font-size: 0.76rem;
@@ -1595,20 +1621,24 @@ body.instagram-modal-open {
   line-height: 1.6;
 }
 
-button.instagram-category-link {
+button.instagram-category-link,
+button.blog-category-link {
   appearance: none;
   cursor: pointer;
   font-family: inherit;
 }
 
 .instagram-category-link:hover,
-.instagram-category-link:focus-visible {
+.instagram-category-link:focus-visible,
+.blog-category-link:hover,
+.blog-category-link:focus-visible {
   color: var(--accent);
   text-decoration: none;
   outline: none;
 }
 
-.instagram-category-link.is-current {
+.instagram-category-link.is-current,
+.blog-category-link.is-current {
   color: var(--accent);
   background-color: var(--accent-light);
   border-color: rgba(200, 135, 74, 0.65);
@@ -1671,6 +1701,13 @@ button.instagram-category-link {
   color: #ccc;
   font-size: 0.78rem;
   text-align: center;
+}
+
+[data-instagram-gallery],
+[data-blog-list-root],
+.blog-categories,
+.instagram-categories {
+  scroll-margin-top: 1rem;
 }
 
 /* ========================================
@@ -2580,51 +2617,6 @@ a.work-detail__category:focus-visible {
    ブログ一覧ページ
    ======================================== */
 
-.blog-categories {
-  margin: 0 0 0.5rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px solid #eee;
-}
-
-.blog-category-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 1.4rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.blog-category-link {
-  display: inline-block;
-  padding: 0.2rem 0;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  color: #888;
-  border-bottom: 2px solid transparent;
-}
-
-button.blog-category-link {
-  appearance: none;
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  font-family: inherit;
-  line-height: inherit;
-}
-
-.blog-category-link:hover,
-.blog-category-link.is-current {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.blog-category-link.is-current {
-  border-bottom-color: var(--accent);
-}
-
 .blog-entries {
   margin: 0;
 }
@@ -2634,7 +2626,9 @@ button.blog-category-link {
 }
 
 .blog-entry-link {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   padding: 1.8rem 0;
   color: var(--text);
 }
@@ -2642,6 +2636,26 @@ button.blog-category-link {
 .blog-entry-link:hover {
   color: var(--text);
   text-decoration: none;
+}
+
+.blog-entry-thumb {
+  flex: 0 0 auto;
+  width: 6rem;
+  height: 6rem;
+  margin: 0;
+  padding: 0.22rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--stitch);
+  border-radius: 8px;
+  background-color: var(--accent-light);
+}
+
+.blog-entry-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .blog-entry-info {
@@ -3297,6 +3311,17 @@ button.blog-category-link {
     font-size: 0.74rem;
   }
 
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  [data-instagram-gallery],
+  [data-blog-list-root],
+  .blog-categories,
+  .instagram-categories {
+    scroll-margin-top: 4.5rem;
+  }
+
   .instagram-new-badge {
     top: -0.75rem;
     left: -0.72rem;
@@ -3420,13 +3445,17 @@ button.blog-category-link {
   }
 
   /* --- ブログ一覧ページ --- */
-  .blog-categories {
-    padding-bottom: 1rem;
+  .blog-entry-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1.5rem 0;
   }
 
-  .blog-entry-link {
-    display: block;
-    padding: 1.5rem 0;
+  .blog-entry-thumb {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0.16rem;
   }
 
   .blog-entry-title {
@@ -3439,8 +3468,16 @@ button.blog-category-link {
   }
 
   .home-blog-entry-link {
-    display: block;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
     padding: 1rem 0;
+  }
+
+  .home-blog-entry-thumb {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0.16rem;
   }
 
   .home-blog-entry-title {

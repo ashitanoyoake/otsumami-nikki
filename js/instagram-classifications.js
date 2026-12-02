@@ -147,6 +147,7 @@
   }
 
   const ARCHIVE_PAGE_SIZE = 12;
+  const BLOG_PAGE_SIZE = 10;
   const ALL_CATEGORY_FILTER = "all";
   const WORKS_PR_CATEGORY_NAME = "PR";
 
@@ -317,7 +318,12 @@
       return null;
     }
 
-    const index = posts.findIndex((post) => post && String(post.id) === String(postId));
+    const index = posts.findIndex((post) => {
+      if (!post) {
+        return false;
+      }
+      return String(post.id) === String(postId) || (post.slug != null && String(post.slug) === String(postId));
+    });
     if (index < 0) {
       return null;
     }
@@ -410,9 +416,119 @@
     return query ? `?${query}` : "";
   }
 
+  /**
+   * @returns {boolean}
+   */
+  function prefersReducedMotion() {
+    return typeof window !== "undefined"
+      && typeof window.matchMedia === "function"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /**
+   * 固定ヘッダー分は CSS の scroll-margin / scroll-padding に任せる。
+   * @param {HTMLElement | null | undefined} target
+   */
+  function scrollArchiveListing(target) {
+    if (!(target instanceof HTMLElement)) {
+      return;
+    }
+
+    target.scrollIntoView({
+      block: "start",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }
+
+  /**
+   * 絵日記・ブログ・お仕事で同じページ番号UIを描く。
+   * @param {HTMLElement | null | undefined} navEl
+   * @param {HTMLElement | null | undefined} listEl
+   * @param {unknown} currentPage
+   * @param {number} total
+   * @param {number} [pageSize]
+   */
+  function renderArchivePagination(navEl, listEl, currentPage, total, pageSize) {
+    if (!(navEl instanceof HTMLElement) || !(listEl instanceof HTMLElement)) {
+      return;
+    }
+
+    if (!shouldShowPagination(total, pageSize)) {
+      navEl.hidden = true;
+      listEl.innerHTML = "";
+      return;
+    }
+
+    const totalPages = pageCount(total, pageSize);
+    const page = clampPage(currentPage, total, pageSize);
+    const items = paginationItems(page, totalPages);
+    listEl.innerHTML = "";
+
+    /**
+     * @param {{ page?: number, label: string, current?: boolean, disabled?: boolean, ariaLabel?: string }} spec
+     */
+    function appendButton(spec) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "instagram-pagination-button";
+      button.textContent = spec.label;
+      if (spec.page) {
+        button.dataset.page = String(spec.page);
+      }
+      if (spec.current) {
+        button.classList.add("is-current");
+        button.setAttribute("aria-current", "page");
+      }
+      if (spec.disabled) {
+        button.disabled = true;
+      }
+      if (spec.ariaLabel) {
+        button.setAttribute("aria-label", spec.ariaLabel);
+      }
+      item.appendChild(button);
+      listEl.appendChild(item);
+    }
+
+    appendButton({
+      page: page - 1,
+      label: "前へ",
+      disabled: page <= 1,
+      ariaLabel: "前のページ",
+    });
+
+    items.forEach((entry) => {
+      if (entry === "ellipsis") {
+        const item = document.createElement("li");
+        item.className = "instagram-pagination-ellipsis";
+        item.setAttribute("aria-hidden", "true");
+        item.textContent = "…";
+        listEl.appendChild(item);
+        return;
+      }
+
+      appendButton({
+        page: entry,
+        label: String(entry),
+        current: entry === page,
+        ariaLabel: `${entry}ページ目`,
+      });
+    });
+
+    appendButton({
+      page: page + 1,
+      label: "次へ",
+      disabled: page >= totalPages,
+      ariaLabel: "次のページ",
+    });
+
+    navEl.hidden = false;
+  }
+
   const api = {
     ALL_CATEGORY_FILTER,
     ARCHIVE_PAGE_SIZE,
+    BLOG_PAGE_SIZE,
     WORKS_PR_CATEGORY_NAME,
     parseClassifications,
     isClassifiedPost,
@@ -434,6 +550,9 @@
     paginationItems,
     parseArchiveSearch,
     buildArchiveSearch,
+    prefersReducedMotion,
+    scrollArchiveListing,
+    renderArchivePagination,
   };
 
   root.InstagramClassifications = api;

@@ -130,6 +130,31 @@ function runCmsListsCommonCases() {
   ]);
   assert(posts.map((post) => post.slug).join("/") === "later/earlier", "blog index is newest-first");
 
+  const withThumb = parsePostsIndex([
+    {
+      title: "サムネあり",
+      slug: "with-thumb",
+      publishDate: "2026-12-01",
+      thumbnail: "images/posts/thumb.jpg",
+    },
+  ]);
+  assert(withThumb[0].imageSrc === "images/posts/thumb.jpg", "posts-index thumbnail becomes imageSrc");
+
+  const rejectedThumb = parsePostsIndex([
+    {
+      title: "外部画像",
+      slug: "remote-thumb",
+      publishDate: "2026-12-01",
+      thumbnail: "https://example.com/thumb.jpg",
+    },
+  ]);
+  assert(rejectedThumb[0].imageSrc === null, "remote thumbnail URLs stay unused");
+
+  const missingThumb = parsePostsIndex([
+    { title: "画像なし", slug: "no-thumb", publishDate: "2026-12-01" },
+  ]);
+  assert(missingThumb[0].imageSrc === null, "missing thumbnail stays null");
+
   console.log("otsumami cms lists common cases: all passed");
 }
 

@@ -34,16 +34,16 @@ function runOtsumamiWorksListCases() {
   assert(worksListJs.includes("createWorkArticle"), "CMS work cards remain available");
   assert(indexHtml.includes("cms-lists-common.js?v=5"), "home loads updated cms lists");
   assert(indexHtml.includes("works-list.js?v=8"), "home loads updated works list");
-  assert(indexHtml.includes("instagram-classifications.js?v=6"), "home loads classification helper for PR works");
+  assert(indexHtml.includes("instagram-classifications.js?v=7"), "home loads classification helper for PR works");
   assert(worksHtml.includes("cms-lists-common.js?v=5"), "works page loads updated cms lists");
   assert(worksHtml.includes("works-list.js?v=8"), "works page loads updated works list");
-  assert(worksHtml.includes("instagram-gallery.js?v=12"), "works page reuses the 絵日記 gallery viewer");
+  assert(worksHtml.includes("instagram-gallery.js?v=13"), "works page reuses the 絵日記 gallery viewer");
   assert(worksHtml.includes('data-instagram-source="pr"'), "works page asks the gallery for PR posts only");
   assert(worksHtml.includes("instagram-modal"), "works page has the 絵日記 modal");
-  assert(worksHtml.includes("instagram-classifications.js?v=6"), "works page loads classification helper");
+  assert(worksHtml.includes("instagram-classifications.js?v=7"), "works page loads classification helper");
   assert(worksHtml.includes("gallery-instagram"), "works page uses 絵日記 gallery layout");
   assert(indexHtml.includes('class="thumb-row thumb-row-3 instagram-gallery"'), "home works uses 絵日記 3-column thumbs");
-  assert(indexHtml.includes("style.css?v=54"), "home CSS cache stays v54");
+  assert(indexHtml.includes("style.css?v=57"), "home CSS cache stays v57");
   assert(styleCss.includes("max-width: calc(100% - 0.9rem)") && styleCss.includes("object-fit: contain"), "CMS work thumbs keep contain inside the stitch frame");
   assert(styleCss.includes(".home-instagram .instagram-new-badge,\n.home-works .instagram-new-badge {\n  top: -1rem;\n  left: -0.94rem;"), "home works NEW badge matches 絵日記");
   assert(
