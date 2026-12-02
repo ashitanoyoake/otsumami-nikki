@@ -1,14 +1,15 @@
 {
   "siteId": "otsumami-nikki",
   "managedPaths": [
+    "blog/ブログ画像表示テスト.html",
+    "data/posts/2026-12-02-ブログ画像表示テスト.md",
     "data/posts/posts-index.json",
     "data/works/works-canonical.json",
     "data/works/works-index.json",
     "images/posts/050c3639.jpg",
     "images/posts/b3d22906.png",
-    "images/posts/b702b8f5.png",
     "images/posts/fe967f8a.png",
     "sitemap.xml"
   ],
-  "updatedAt": "2026-12-01T13:55:00.021Z"
+  "updatedAt": "2026-12-02T08:03:14.453Z"
 }
