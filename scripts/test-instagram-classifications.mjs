@@ -395,8 +395,16 @@ function main() {
     "ホーム絵日記はバッジをクリップしない",
   );
   assert(styleCss.includes(".instagram-gallery-thumb {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;"), "画像のクリッピングは維持する");
-  assert(indexHtml.includes("style.css?v=57"), "ホームCSSキャッシュを更新する");
-  assert(instagramHtml.includes("style.css?v=57"), "絵日記ページのCSSキャッシュを更新する");
+  assert(indexHtml.includes("style.css?v=58"), "ホームCSSキャッシュを更新する");
+  assert(instagramHtml.includes("style.css?v=58"), "絵日記ページのCSSキャッシュを更新する");
+  assert(
+    styleCss.includes(".page-header:has(.instagram-account-link),\n.page-header:has(+ [data-blog-list-root]) {\n  margin-bottom: calc(2.8rem - 20px);\n}"),
+    "絵日記とブログで紹介文からカテゴリーまでの余白を共有する",
+  );
+  assert(
+    styleCss.includes(".instagram-categories,\n.blog-categories {\n  margin: 0 0 1.8rem;\n}"),
+    "カテゴリーから投稿一覧までの余白は変えない",
+  );
   assert(galleryJs.includes("CLASSIFICATIONS_URL"), "Instagramページは分類JSONを読む");
   assert(
     galleryJs.includes("if (isHomeGallery)") && galleryJs.includes("return;") && galleryJs.includes("loadClassifications"),

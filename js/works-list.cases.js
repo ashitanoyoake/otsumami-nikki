@@ -43,7 +43,7 @@ function runOtsumamiWorksListCases() {
   assert(worksHtml.includes("instagram-classifications.js?v=7"), "works page loads classification helper");
   assert(worksHtml.includes("gallery-instagram"), "works page uses 絵日記 gallery layout");
   assert(indexHtml.includes('class="thumb-row thumb-row-3 instagram-gallery"'), "home works uses 絵日記 3-column thumbs");
-  assert(indexHtml.includes("style.css?v=57"), "home CSS cache stays v57");
+  assert(indexHtml.includes("style.css?v=58"), "home CSS cache stays v58");
   assert(styleCss.includes("max-width: calc(100% - 0.9rem)") && styleCss.includes("object-fit: contain"), "CMS work thumbs keep contain inside the stitch frame");
   assert(styleCss.includes(".home-instagram .instagram-new-badge,\n.home-works .instagram-new-badge {\n  top: -1rem;\n  left: -0.94rem;"), "home works NEW badge matches 絵日記");
   assert(
@@ -67,7 +67,15 @@ function runOtsumamiWorksListCases() {
   assert(styleCss.includes(".works-entries {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);"), "CMS works grid stays 3 columns on PC");
   assert(worksListJs.includes('placeholder.textContent = "画像なし"'), "missing images use a placeholder");
   assert(indexHtml.includes('href="works.html"'), "home more link stays works.html");
-  assert(worksHtml.includes("仕事や日々の中で描いたイラストをご紹介します。"), "works lead copy is unchanged");
+  assert(
+    worksHtml.includes("PR漫画やイラストなど、お仕事で制作した作品をまとめています。"),
+    "works dedicated lead copy is updated",
+  );
+  assert(
+    !indexHtml.includes("PR漫画やイラストなど、お仕事で制作した作品をまとめています。"),
+    "home works section does not add the dedicated lead copy",
+  );
+  assert(!worksHtml.includes("仕事や日々の中で描いたイラストをご紹介します。"), "old works lead copy is removed");
 
   console.log("otsumami works list cases: all passed");
 }

@@ -34,7 +34,11 @@ function runOtsumamiBlogListCases() {
     "small screens keep a smaller square thumb so text stays readable",
   );
   assert(indexHtml.includes("blog-list.js?v=4") && blogHtml.includes("blog-list.js?v=4"), "blog-list cache is v=4");
-  assert(indexHtml.includes("style.css?v=57") && blogHtml.includes("style.css?v=57"), "site CSS cache is v=57");
+  assert(indexHtml.includes("style.css?v=58") && blogHtml.includes("style.css?v=58"), "site CSS cache is v=58");
+  assert(
+    styleCss.includes(".page-header:has(.instagram-account-link),\n.page-header:has(+ [data-blog-list-root]) {\n  margin-bottom: calc(2.8rem - 20px);\n}"),
+    "blog header-to-category gap shares the 絵日記 rule",
+  );
   assert(
     styleCss.includes(".instagram-category-link,\n.blog-category-link {\n  display: inline-block;\n  padding: 0.18rem 0.8rem;")
       && styleCss.includes(".instagram-category-list,\n.blog-category-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;"),

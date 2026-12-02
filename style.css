@@ -1311,8 +1311,9 @@ a.home-works-item:hover {
   letter-spacing: 0.04em;
 }
 
-.page-header:has(.instagram-account-link) {
-  margin-bottom: 2.8rem;
+.page-header:has(.instagram-account-link),
+.page-header:has(+ [data-blog-list-root]) {
+  margin-bottom: calc(2.8rem - 20px);
 }
 
 .page-header:has(.instagram-account-link) .page-lead {
