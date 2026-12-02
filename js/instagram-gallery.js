@@ -1,7 +1,8 @@
 /**
  * Instagram ギャラリー表示・モーダル
- * data/instagram.json を読み、instagram.html（12件ページネーション）とホーム（最大3件）で共用する。
- * ホームは分類JSONを使わず最新N件。Instagramページの「すべて」は未分類も含む全件。
+ * data/instagram.json を読み、instagram.html（12件ページネーション）とホーム絵日記（最大3件）、
+ * お仕事ページ（PR分類・同じモーダル）で共用する。
+ * ホーム絵日記は分類JSONを使わず最新N件。Instagramページの「すべて」は未分類も含む全件。
  * 左右操作は投稿間ではなく、1投稿内の画像送りに使う。
  */
 (function () {
@@ -17,6 +18,8 @@
   const ALL_CATEGORY_FILTER =
     (window.InstagramClassifications && window.InstagramClassifications.ALL_CATEGORY_FILTER) || "all";
   const isHomeGallery = Boolean(galleryRoot.closest(".home-instagram"));
+  const isWorksPrGallery = galleryRoot.getAttribute("data-instagram-source") === "pr";
+  const postKindLabel = galleryRoot.getAttribute("data-instagram-item-label") || "絵日記投稿";
   const NEW_BADGE_SRC = new URL("images/ui/new-badge.png", window.location.href).href;
 
   if (!gridEl || !messageEl) return;
@@ -25,7 +28,9 @@
   const CLASSIFICATIONS_URL = new URL("data/instagram-classifications.json", window.location.href).href;
   const LOADING_MESSAGE = "読み込み中...";
   const EMPTY_MESSAGE = "現在投稿を読み込めません。";
-  const ARCHIVE_EMPTY_MESSAGE = "現在公開中の投稿はありません。";
+  const ARCHIVE_EMPTY_MESSAGE = isWorksPrGallery
+    ? "現在公開中のお仕事はありません。"
+    : "現在公開中の投稿はありません。";
   const SWIPE_MIN_DISTANCE = 48;
   const SWIPE_HORIZONTAL_RATIO = 1.2;
 
@@ -110,9 +115,9 @@
   function formatDateForAlt(timestamp) {
     const date = new Date(timestamp);
     if (Number.isNaN(date.getTime())) {
-      return "絵日記投稿";
+      return postKindLabel;
     }
-    return `絵日記投稿（${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日）`;
+    return `${postKindLabel}（${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日）`;
   }
 
   /**
@@ -173,7 +178,7 @@
       return { category: ALL_CATEGORY_FILTER, page: 1, post: null };
     }
     return Classifications.parseArchiveSearch(window.location.search, {
-      validCategoryIds: getValidCategoryIds(),
+      validCategoryIds: isWorksPrGallery ? [] : getValidCategoryIds(),
     });
   }
 
@@ -327,7 +332,7 @@
    * @param {{ categories: Array<{ id: string, name: string }>, assignments: Record<string, string> }} classifications
    */
   function renderCategoryNav(classifications) {
-    if (isHomeGallery) {
+    if (isHomeGallery || isWorksPrGallery) {
       return;
     }
 
@@ -853,6 +858,9 @@
       }
 
       validPosts = data.posts.filter((post) => post && post.permalink && resolveMediaUrl(post));
+      if (window.InstagramClassifications && window.InstagramClassifications.sortInstagramNewestFirst) {
+        validPosts = window.InstagramClassifications.sortInstagramNewestFirst(validPosts);
+      }
 
       if (isHomeGallery) {
         listedPosts = validPosts.slice(0, displayLimit);
@@ -870,7 +878,16 @@
       const urlState = readUrlState();
       currentCategoryFilter = urlState.category;
       currentPage = urlState.page;
-      if (classifications) {
+      if (isWorksPrGallery) {
+        if (classifications && window.InstagramClassifications) {
+          validPosts = /** @type {InstagramPost[]} */ (
+            window.InstagramClassifications.selectPrPosts(validPosts, classifications)
+          );
+        } else {
+          validPosts = [];
+        }
+        hideCategoryNav();
+      } else if (classifications) {
         renderCategoryNav(classifications);
       } else {
         hideCategoryNav();

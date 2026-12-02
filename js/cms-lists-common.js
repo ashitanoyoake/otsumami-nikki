@@ -216,26 +216,26 @@
   }
 
   /**
-   * 公開日の古い順。同一日は works-index.json の後ろほど先（配列順の安定キー。登録時刻フィールドはない）。
+   * 公開日の新しい順。同一日は works-index.json の後ろほど先（配列順の安定キー。登録時刻フィールドはない）。
    * 更新日時は使わない。不正・欠損の公開日は最古扱い。
    * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} a
    * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} b
    * @returns {number}
    */
-  function compareWorksOldestFirst(a, b) {
+  function compareWorksNewestFirst(a, b) {
     const dateA = normalizePublishDateKey(a.publishDate);
     const dateB = normalizePublishDateKey(b.publishDate);
 
     if (dateA !== dateB) {
       if (!dateA) {
-        return -1;
-      }
-
-      if (!dateB) {
         return 1;
       }
 
-      return dateA.localeCompare(dateB);
+      if (!dateB) {
+        return -1;
+      }
+
+      return dateB.localeCompare(dateA);
     }
 
     const indexA = Number.isInteger(a.sourceIndex) ? a.sourceIndex : 0;
@@ -259,12 +259,12 @@
    * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} b
    * @returns {number}
    */
-  function compareWorksNewestFirst(a, b) {
-    return compareWorksOldestFirst(b, a);
+  function compareWorksOldestFirst(a, b) {
+    return compareWorksNewestFirst(b, a);
   }
 
   /**
-   * 古い順の配列から最新N件を取り、新しい順で返す。
+   * 新しい順の配列から先頭N件を返す。
    * @param {unknown[]} works
    * @param {number} [limit]
    * @returns {unknown[]}
@@ -275,7 +275,38 @@
     }
 
     const size = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : 3;
-    return works.slice(-size).reverse();
+    return works.slice(0, size);
+  }
+
+  /**
+   * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} a
+   * @param {{ publishDate?: string, sourceIndex?: number, slug?: string, title?: string }} b
+   * @returns {number}
+   */
+  function comparePostsNewestFirst(a, b) {
+    const dateA = normalizePublishDateKey(a.publishDate);
+    const dateB = normalizePublishDateKey(b.publishDate);
+
+    if (dateA !== dateB) {
+      if (!dateA) {
+        return 1;
+      }
+
+      if (!dateB) {
+        return -1;
+      }
+
+      return dateB.localeCompare(dateA);
+    }
+
+    const indexA = Number.isInteger(a.sourceIndex) ? a.sourceIndex : 0;
+    const indexB = Number.isInteger(b.sourceIndex) ? b.sourceIndex : 0;
+
+    if (indexA !== indexB) {
+      return indexA - indexB;
+    }
+
+    return (a.slug || "").localeCompare(b.slug || "", "ja");
   }
 
   /**
@@ -358,9 +389,26 @@
    * @returns {ReturnType<typeof normalizePostEntry>[] | null}
    */
   function parsePostsIndex(data) {
-    return /** @type {ReturnType<typeof normalizePostEntry>[] | null} */ (
-      parseIndexArray(data, "blog-list", normalizePostEntry)
-    );
+    if (!Array.isArray(data)) {
+      console.error("[blog-list] index JSON is not an array", data);
+      return null;
+    }
+
+    /** @type {NonNullable<ReturnType<typeof normalizePostEntry>>[]} */
+    const items = [];
+
+    data.forEach((entry, index) => {
+      const normalized = normalizePostEntry(entry);
+
+      if (normalized) {
+        items.push({ ...normalized, sourceIndex: index });
+        return;
+      }
+
+      console.warn("[blog-list] skipped invalid index entry", index, entry);
+    });
+
+    return items.slice().sort(comparePostsNewestFirst);
   }
 
   /**
@@ -391,7 +439,7 @@
       console.warn("[works-list] skipped invalid index entry", index, entry);
     });
 
-    return items.slice().sort(compareWorksOldestFirst);
+    return items.slice().sort(compareWorksNewestFirst);
   }
 
   /**
@@ -452,6 +500,7 @@
     normalizeWorkEntry,
     compareWorksOldestFirst,
     compareWorksNewestFirst,
+    comparePostsNewestFirst,
     selectHomeWorks,
   };
 

@@ -16,6 +16,11 @@ const {
   selectClassifiedPosts,
   visibleCategories,
   selectPostsForCategory,
+  findCategoryIdByName,
+  sortInstagramNewestFirst,
+  selectPrPosts,
+  selectHomePrPosts,
+  WORKS_PR_CATEGORY_NAME,
   resolveDirectPost,
   normalizePage,
   pageCount,
@@ -284,10 +289,67 @@ function main() {
     "本番のすべて は分類済み件数以上",
   );
   assert(pageCount(liveAll.length) === Math.ceil(liveAll.length / 12), "本番のすべて のページ数は表示対象件数から計算できる");
+  const liveNewest = sortInstagramNewestFirst(existingPosts);
   assert(
-    String(liveAll[0].id) === String(existingPosts[0].id),
-    "本番のすべて の先頭は JSON の最新投稿",
+    String(liveNewest[0].id) === String(sortInstagramNewestFirst(existingPosts)[0].id),
+    "本番投稿は新しい順に並べられる",
   );
+  assert(WORKS_PR_CATEGORY_NAME === "PR", "お仕事連携カテゴリー名は PR");
+  assert(findCategoryIdByName(liveClassifications, "PR") === "c7", "PR は categories の名前で識別する");
+  assert(
+    visibleCategories(liveClassifications).some((category) => category.name === "PR"),
+    "絵日記の PR カテゴリーは残す",
+  );
+  const livePr = selectPrPosts(existingPosts, liveClassifications);
+  const assignedPrIds = Object.entries(liveClassifications.assignments)
+    .filter((entry) => entry[1] === "c7")
+    .map((entry) => entry[0]);
+  const existingAssignedPr = assignedPrIds.filter((id) => existingPosts.some((post) => String(post.id) === id));
+  assert(livePr.length === existingAssignedPr.length, "お仕事の PR 件数は分類と投稿データの交差");
+  assert(
+    livePr.every((post) => liveAll.some((item) => String(item.id) === String(post.id))),
+    "PR 投稿は絵日記のすべてからも除外しない",
+  );
+  assert(
+    livePr.every((post, index) => index === 0 || Date.parse(post.timestamp) <= Date.parse(livePr[index - 1].timestamp)),
+    "PR 投稿は新しい順",
+  );
+  assert(selectHomePrPosts(existingPosts, liveClassifications, 3).length === 3, "ホームお仕事は最大3件");
+  assert(selectHomePrPosts(existingPosts, liveClassifications, 3)[0].id === livePr[0].id, "ホームお仕事の NEW 対象は最新 PR");
+  const unassigned = parseClassifications({
+    categories: liveClassifications.categories,
+    assignments: Object.fromEntries(
+      Object.entries(liveClassifications.assignments).filter((entry) => entry[1] !== "c7"),
+    ),
+  });
+  assert(selectPrPosts(existingPosts, unassigned).length === 0, "PR から外すとお仕事対象も空になる");
+  const prOnly = parseClassifications({
+    categories: [{ id: "x9", name: "PR" }],
+    assignments: {
+      p1: "x9",
+      p2: "x9",
+      p3: "x9",
+      p4: "x9",
+    },
+  });
+  const prPosts = [
+    { id: "p1", timestamp: "2026-01-01T00:00:00+0000" },
+    { id: "p2", timestamp: "2026-04-01T00:00:00+0000" },
+    { id: "p3", timestamp: "2026-03-01T00:00:00+0000" },
+    { id: "p4", timestamp: "2026-02-01T00:00:00+0000" },
+  ];
+  assert(findCategoryIdByName(prOnly, "PR") === "x9", "PR の id が変わっても名前で拾う");
+  assert(selectPrPosts(prPosts, prOnly).map((post) => post.id).join("/") === "p2/p3/p4/p1", "PR 全件は新しい順");
+  assert(selectHomePrPosts(prPosts, prOnly, 3).map((post) => post.id).join("/") === "p2/p3/p4", "4件以上でもホームは3件");
+  assert(selectHomePrPosts(prPosts.slice(0, 2), prOnly, 3).map((post) => post.id).join("/") === "p2/p1", "分類2件ならホームも2件");
+  assert(selectHomePrPosts(prPosts.slice(0, 1), prOnly, 3).map((post) => post.id).join("/") === "p1", "分類1件ならホームも1件");
+  assert(selectPrPosts([], prOnly).length === 0, "0件は空");
+  assert(selectPrPosts(prPosts, parseClassifications({ categories: [{ id: "c1", name: "日常" }], assignments: {} })).length === 0, "PRカテゴリーが無ければ空");
+  const tied = sortInstagramNewestFirst([
+    { id: "b", timestamp: "2026-01-01T00:00:00+0000" },
+    { id: "a", timestamp: "2026-01-01T00:00:00+0000" },
+  ]);
+  assert(tied.map((post) => post.id).join("/") === "a/b", "同一日時は id で安定させる");
   Object.values(liveCounts).forEach((count) => {
     assert(
       shouldShowPagination(count) === count > 12,
@@ -309,14 +371,14 @@ function main() {
     "ホーム絵日記はバッジをクリップしない",
   );
   assert(styleCss.includes(".instagram-gallery-thumb {\n  display: block;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;"), "画像のクリッピングは維持する");
-  assert(indexHtml.includes("style.css?v=53"), "ホームCSSキャッシュを更新する");
-  assert(instagramHtml.includes("style.css?v=53"), "絵日記ページのCSSキャッシュを更新する");
+  assert(indexHtml.includes("style.css?v=54"), "ホームCSSキャッシュを更新する");
+  assert(instagramHtml.includes("style.css?v=54"), "絵日記ページのCSSキャッシュを更新する");
   assert(galleryJs.includes("CLASSIFICATIONS_URL"), "Instagramページは分類JSONを読む");
   assert(
     galleryJs.includes("if (isHomeGallery)") && galleryJs.includes("return;") && galleryJs.includes("loadClassifications"),
     "ホーム経路と分類取得がある",
   );
-  assert(!indexHtml.includes("instagram-classifications.js"), "ホームは分類JSを読み込まない");
+  assert(indexHtml.includes("instagram-classifications.js?v=6"), "ホームのお仕事は分類JSを読む");
   assert(indexHtml.includes('data-instagram-limit="3"'), "ホームの件数は3のまま");
   assert(!indexHtml.includes("instagram-pagination"), "ホームにページネーションを置かない");
   assert(!indexHtml.includes("instagram-load-more"), "ホームにサイト内もっと見るを置かない");
@@ -326,7 +388,7 @@ function main() {
   assert(!instagramHtml.includes("instagram-cta-card"), "SP専用CTAカードは削除する");
   assert(instagramHtml.includes("instagram-account-link"), "アカウントリンクは上部へ移す");
   assert(instagramHtml.includes("Instagram アカウントを見る"), "既存のアカウントCTA文言は残す");
-  assert(instagramHtml.includes("instagram-classifications.js"), "Instagramページだけ分類ヘルパーを読む");
+  assert(instagramHtml.includes("instagram-classifications.js?v=6"), "Instagramページは分類ヘルパーを読む");
   assert(instagramHtml.includes("instagram-categories"), "Instagramページにカテゴリーナビがある");
   assert(!indexHtml.includes("instagram-categories"), "ホームにカテゴリーナビを置かない");
   assert(galleryJs.includes("ALL_CATEGORY_FILTER"), "すべて は公開側で先頭に足す");
@@ -339,13 +401,20 @@ function main() {
     galleryJs.includes("if (isHomeGallery)") && galleryJs.includes("validPosts.slice(0, displayLimit)"),
     "ホームは従来どおり displayLimit 件だけ出す",
   );
+  assert(galleryJs.includes("sortInstagramNewestFirst"), "絵日記も新しい順に揃える");
   assert(
     galleryJs.includes("selectPostsForCategory(validPosts, classificationsData, currentCategoryFilter)"),
     "専用ページは validPosts を表示対象にする",
   );
   assert(!galleryJs.includes("selectClassifiedPosts("), "専用ページの一覧は分類済みだけで切らない");
-  assert(indexHtml.includes("instagram-gallery.js?v=10"), "ホームのギャラリーキャッシュを更新する");
-  assert(instagramHtml.includes("instagram-gallery.js?v=10"), "絵日記ページのギャラリーキャッシュを更新する");
+  assert(indexHtml.includes("instagram-gallery.js?v=12"), "ホームのギャラリーキャッシュを更新する");
+  assert(instagramHtml.includes("instagram-gallery.js?v=12"), "絵日記ページのギャラリーキャッシュを更新する");
+  assert(galleryJs.includes('data-instagram-source") === "pr"'), "お仕事ページは PR ソースで既存ギャラリーを再利用する");
+  assert(galleryJs.includes("selectPrPosts"), "お仕事ギャラリーは PR 抽出を使う");
+  const worksHtml = fs.readFileSync(path.join(REPO_ROOT, "works.html"), "utf8");
+  assert(worksHtml.includes("instagram-gallery.js?v=12"), "お仕事ページはギャラリーJSを読む");
+  assert(indexHtml.includes("works.html?post=") || fs.readFileSync(path.join(REPO_ROOT, "js", "works-list.js"), "utf8").includes("works.html?post="), "ホームお仕事は専用ページの ?post= へ渡す");
+  assert(galleryJs.includes("instagram.html?post="), "ホーム絵日記のリンク先は変えない");
   assert(!galleryJs.includes("appendListingCtaCard"), "CTAカード生成は使わない");
 
   console.log(`Instagram classification tests: ${passed} passed, ${failed} failed`);

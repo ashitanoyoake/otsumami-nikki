@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512x512.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=53">
+  <link rel="stylesheet" href="style.css?v=54">
   <script>document.documentElement.classList.add("js");</script>
   <meta property="og:image" content="https://otsumaminikki.com/images/posts/050c3639.jpg">
   <meta name="twitter:image" content="https://otsumaminikki.com/images/posts/050c3639.jpg">
@@ -87,9 +87,12 @@
       <p class="page-lead">仕事や日々の中で描いたイラストをご紹介します。</p>
     </header>
 
-    <div data-works-list-root>
-      <div class="works-entries" hidden></div>
-      <p class="works-list-message">読み込み中...</p>
+    <div data-works-list-root data-instagram-gallery data-instagram-source="pr" data-instagram-item-label="お仕事投稿" data-instagram-limit="12">
+      <div class="gallery gallery-instagram instagram-gallery" hidden></div>
+      <p class="works-list-message instagram-gallery-message">読み込み中...</p>
+      <nav class="instagram-pagination" aria-label="投稿のページ" hidden>
+        <ul class="instagram-pagination-list"></ul>
+      </nav>
     </div>
   </main>
 
@@ -104,8 +107,27 @@
   </a>
 
 
-  <script src="js/cms-lists-common.js?v=4"></script>
-  <script src="js/works-list.js?v=6"></script>
+  <div class="instagram-modal" role="dialog" aria-modal="true" aria-label="お仕事投稿の拡大表示" hidden>
+    <div class="instagram-modal-inner">
+      <button type="button" class="instagram-modal-prev" aria-label="前の画像" hidden>←</button>
+      <button type="button" class="instagram-modal-next" aria-label="次の画像" hidden>→</button>
+      <figure class="instagram-modal-figure instagram-modal-stage">
+        <div class="instagram-modal-image-wrap">
+          <img class="instagram-modal-image" src="" alt="">
+          <button type="button" class="instagram-modal-close" aria-label="閉じる">×</button>
+        </div>
+        <p class="instagram-modal-counter" hidden aria-live="polite"></p>
+        <figcaption class="instagram-modal-caption">
+          <a class="instagram-modal-link" href="#" target="_blank" rel="noopener noreferrer">Instagramで投稿を見る</a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script src="js/cms-lists-common.js?v=5"></script>
+  <script src="js/instagram-classifications.js?v=6"></script>
+  <script src="js/instagram-gallery.js?v=12"></script>
+  <script src="js/works-list.js?v=8"></script>
   <script src="js/site-nav.js?v=7"></script>
   <script src="js/back-to-top.js?v=4"></script>
 </body>

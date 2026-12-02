@@ -148,6 +148,96 @@
 
   const ARCHIVE_PAGE_SIZE = 12;
   const ALL_CATEGORY_FILTER = "all";
+  const WORKS_PR_CATEGORY_NAME = "PR";
+
+  /**
+   * @param {{ categories?: Array<{ id: string, name: string }> } | null | undefined} classifications
+   * @param {string} name
+   * @returns {string | null}
+   */
+  function findCategoryIdByName(classifications, name) {
+    if (!classifications || !Array.isArray(classifications.categories)) {
+      return null;
+    }
+
+    const target = typeof name === "string" ? name.trim() : "";
+    if (!target) {
+      return null;
+    }
+
+    const found = classifications.categories.find((category) => category && category.name === target);
+    return found && found.id ? found.id : null;
+  }
+
+  /**
+   * @param {unknown} value
+   * @returns {number}
+   */
+  function timestampValue(value) {
+    if (typeof value !== "string" || !value.trim()) {
+      return Number.NaN;
+    }
+    return Date.parse(value);
+  }
+
+  /**
+   * 投稿日時の新しい順。同一時刻は id の辞書順で安定させる。不正・欠損の日時は最古扱い。
+   * @param {{ timestamp?: unknown, id?: unknown }} a
+   * @param {{ timestamp?: unknown, id?: unknown }} b
+   * @returns {number}
+   */
+  function compareInstagramNewestFirst(a, b) {
+    const timeA = timestampValue(a && a.timestamp);
+    const timeB = timestampValue(b && b.timestamp);
+    const validA = Number.isFinite(timeA);
+    const validB = Number.isFinite(timeB);
+
+    if (validA !== validB) {
+      return validA ? -1 : 1;
+    }
+
+    if (validA && timeA !== timeB) {
+      return timeB - timeA;
+    }
+
+    return String((a && a.id) || "").localeCompare(String((b && b.id) || ""), "en");
+  }
+
+  /**
+   * @param {unknown[]} posts
+   * @returns {unknown[]}
+   */
+  function sortInstagramNewestFirst(posts) {
+    if (!Array.isArray(posts)) {
+      return [];
+    }
+    return posts.slice().sort(compareInstagramNewestFirst);
+  }
+
+  /**
+   * 分類名「PR」の投稿だけを新しい順で返す。該当カテゴリーが無ければ空。
+   * @param {unknown[]} posts
+   * @param {{ categories: Array<{ id: string, name: string }>, assignments: Record<string, string> } | null | undefined} classifications
+   * @returns {unknown[]}
+   */
+  function selectPrPosts(posts, classifications) {
+    const categoryId = findCategoryIdByName(classifications, WORKS_PR_CATEGORY_NAME);
+    if (!categoryId) {
+      return [];
+    }
+    return sortInstagramNewestFirst(selectPostsForCategory(posts, classifications, categoryId));
+  }
+
+  /**
+   * @param {unknown[]} posts
+   * @param {{ categories: Array<{ id: string, name: string }>, assignments: Record<string, string> } | null | undefined} classifications
+   * @param {number} [limit]
+   * @returns {unknown[]}
+   */
+  function selectHomePrPosts(posts, classifications, limit) {
+    const size = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : 3;
+    return selectPrPosts(posts, classifications).slice(0, size);
+  }
 
   /**
    * @param {unknown} page
@@ -323,10 +413,16 @@
   const api = {
     ALL_CATEGORY_FILTER,
     ARCHIVE_PAGE_SIZE,
+    WORKS_PR_CATEGORY_NAME,
     parseClassifications,
     isClassifiedPost,
     selectClassifiedPosts,
     visibleCategories,
+    findCategoryIdByName,
+    compareInstagramNewestFirst,
+    sortInstagramNewestFirst,
+    selectPrPosts,
+    selectHomePrPosts,
     selectPostsForCategory,
     resolveDirectPost,
     normalizePage,

@@ -1197,10 +1197,7 @@ body.stamp-lightbox-open {
 }
 
 .home-works-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.4rem 1.2rem;
-  align-items: start;
+  display: block;
 }
 
 .home-works-item {
@@ -1373,17 +1370,22 @@ a.instagram-gallery-item {
 
 .home-instagram,
 .home-instagram [data-instagram-gallery],
-.home-instagram .instagram-gallery {
+.home-instagram .instagram-gallery,
+.home-works,
+.home-works [data-home-works-root],
+.home-works .instagram-gallery {
   overflow: visible;
 }
 
-.home-instagram .instagram-new-badge {
+.home-instagram .instagram-new-badge,
+.home-works .instagram-new-badge {
   top: -1rem;
   left: -0.94rem;
   width: 3.66rem;
 }
 
-.home-instagram .instagram-carousel-badge {
+.home-instagram .instagram-carousel-badge,
+.home-works .instagram-carousel-badge {
   display: none;
 }
 
@@ -3219,8 +3221,7 @@ button.blog-category-link {
   }
 
   .home-works-list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+    display: block;
   }
 
   .home-works-item h3 {
@@ -3302,7 +3303,8 @@ button.blog-category-link {
     width: 2.58rem;
   }
 
-  .home-instagram .instagram-new-badge {
+  .home-instagram .instagram-new-badge,
+  .home-works .instagram-new-badge {
     top: -0.75rem;
     left: -0.72rem;
     width: 2.58rem;
