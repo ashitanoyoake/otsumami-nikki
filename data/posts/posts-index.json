@@ -1,14 +1,1 @@
-[
-  {
-    "id": 1,
-    "title": "ブログ画像表示テスト",
-    "publishDate": "2026-12-02",
-    "category": "イラスト",
-    "tags": [],
-    "thumbnail": "/images/posts/fe967f8a.png",
-    "slug": "ブログ画像表示テスト",
-    "markdownPath": "2026-12-02-ブログ画像表示テスト.md",
-    "excerpt": "テスト横長",
-    "updatedAt": "2026-12-02T08:03:12.696Z"
-  }
-]
+[]
