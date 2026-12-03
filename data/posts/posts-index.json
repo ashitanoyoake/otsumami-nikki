@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": 1,
+    "title": "推しへの愛",
+    "publishDate": "2026-12-03",
+    "category": "日々のこと",
+    "tags": [],
+    "thumbnail": "/images/posts/7a4d4319.jpg",
+    "slug": "推しへの愛",
+    "markdownPath": "2026-12-03-推しへの愛.md",
+    "excerpt": "好きって気持ちが 武器になってしまっている人いるよね",
+    "updatedAt": "2026-12-03T03:07:42.212Z"
+  }
+]
