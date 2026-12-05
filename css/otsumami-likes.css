@@ -1,0 +1,186 @@
+/* おつまみ日記！ ブログ詳細のイイネ */
+
+.otsumami-like {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2.2rem 0 1.6rem;
+  text-align: center;
+}
+
+.otsumami-like[hidden] {
+  display: none;
+}
+
+.otsumami-like__button {
+  appearance: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 12px;
+}
+
+.otsumami-like__button:disabled,
+.otsumami-like.is-thanked .otsumami-like__button {
+  cursor: default;
+}
+
+.otsumami-like__button:focus-visible {
+  outline: 2px solid var(--accent, #c8874a);
+  outline-offset: 4px;
+}
+
+.otsumami-like__frame {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 120px;
+  overflow: visible;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 160ms ease;
+}
+
+.otsumami-like__image {
+  position: absolute;
+  inset: 0;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center center;
+}
+
+.otsumami-like__image--before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.otsumami-like__image--after {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.82);
+}
+
+.otsumami-like.is-morphing .otsumami-like__image--after,
+.otsumami-like.is-thanked .otsumami-like__image--after {
+  visibility: visible;
+}
+
+.otsumami-like.is-morphing .otsumami-like__image--before {
+  animation: otsumami-like-heart-out 360ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.otsumami-like.is-morphing .otsumami-like__image--after {
+  animation: otsumami-like-thanks-in 480ms cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+}
+
+.otsumami-like.is-thanked:not(.is-morphing) .otsumami-like__image--before {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.62);
+}
+
+.otsumami-like.is-thanked:not(.is-morphing) .otsumami-like__image--after {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.otsumami-like.is-bouncing .otsumami-like__frame {
+  animation: otsumami-like-bounce 150ms cubic-bezier(0.22, 0.9, 0.36, 1);
+}
+
+.otsumami-like__status {
+  margin: 0.45rem 0 0;
+  color: var(--text-muted, #888);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.otsumami-like__status:empty {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .otsumami-like__button:hover:not(:disabled) .otsumami-like__frame {
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otsumami-like__frame {
+    transition: none;
+  }
+
+  .otsumami-like.is-bouncing .otsumami-like__frame,
+  .otsumami-like.is-morphing .otsumami-like__image--before,
+  .otsumami-like.is-morphing .otsumami-like__image--after {
+    animation: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .otsumami-like__button:hover:not(:disabled) .otsumami-like__frame {
+      transform: none;
+    }
+  }
+}
+
+@keyframes otsumami-like-bounce {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes otsumami-like-heart-out {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  42% {
+    transform: scale(0.88);
+    opacity: 0.72;
+  }
+
+  100% {
+    transform: scale(0.62);
+    opacity: 0;
+  }
+}
+
+@keyframes otsumami-like-thanks-in {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+
+  28% {
+    transform: scale(0.92);
+    opacity: 0.38;
+  }
+
+  68% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
