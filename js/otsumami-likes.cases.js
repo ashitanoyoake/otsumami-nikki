@@ -122,6 +122,15 @@ function runOtsumamiLikesCases() {
     "public likes use the existing Worker host",
   );
   assert(likesJs.includes("root.hidden = false"), "JS reveals the hidden like mount");
+  assert(likesCss.includes(".otsumami-like:not(.is-ready) .otsumami-like__frame"), "art stays invisible until ready");
+  assert(likesJs.includes("waitForDecodedImage") && likesJs.includes("image.decode"), "ready waits for image decode");
+  const loadFn = likesJs.slice(likesJs.indexOf("async function loadCount()"), likesJs.indexOf("async function vote()"));
+  assert(
+    loadFn.includes("showThanked(false)") &&
+      loadFn.indexOf("showThanked(false)") < loadFn.indexOf("revealIllustration(true)"),
+    "reload applies thanked state before revealing art",
+  );
+  assert(!loadFn.includes("showThanked(true)"), "reload does not play the press morph");
   assert(!likesCss.includes("otsumami-like-pop 550ms"), "65-C5 crossfade is kept instead of a discrete pop");
   assert(gitignore.includes(".local-preview/"), "local preview pages are gitignored");
   assert(beforePng && afterPng, "like illustrations are present");

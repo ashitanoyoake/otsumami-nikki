@@ -45,6 +45,10 @@
   transition: transform 160ms ease;
 }
 
+.otsumami-like:not(.is-ready) .otsumami-like__frame {
+  visibility: hidden;
+}
+
 .otsumami-like__image {
   position: absolute;
   inset: 0;

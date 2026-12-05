@@ -476,6 +476,40 @@
   }
 
   /**
+   * @param {HTMLImageElement | null} image
+   * @returns {Promise<void>}
+   */
+  async function waitForDecodedImage(image) {
+    if (!(image instanceof HTMLImageElement)) {
+      return;
+    }
+
+    try {
+      if (typeof image.decode === "function") {
+        await image.decode();
+        return;
+      }
+    } catch (_error) {
+      /* デコード失敗でも非表示のままにしない */
+    }
+
+    if (image.complete) {
+      return;
+    }
+
+    await new Promise(function (resolve) {
+      function done() {
+        image.removeEventListener("load", done);
+        image.removeEventListener("error", done);
+        resolve();
+      }
+
+      image.addEventListener("load", done);
+      image.addEventListener("error", done);
+    });
+  }
+
+  /**
    * @param {HTMLElement} root
    */
   function mountLike(root) {
@@ -504,12 +538,17 @@
     }
 
     root.hidden = false;
+    root.classList.remove("is-ready");
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
 
     const visitorKey = getOrCreateVisitorKey();
     let pending = false;
     let thanked = false;
     let bounceTimer = 0;
     let lastLikeCount = null;
+    const beforeImage = root.querySelector(".otsumami-like__image--before");
+    const afterImage = root.querySelector(".otsumami-like__image--after");
 
     function setStatus(text) {
       statusEl.textContent = text;
@@ -569,6 +608,16 @@
       }, BOUNCE_MS);
     }
 
+    /**
+     * @param {boolean} liked
+     */
+    async function revealIllustration(liked) {
+      await waitForDecodedImage(liked ? afterImage : beforeImage);
+      root.classList.add("is-ready");
+      pending = false;
+      setBusy(false);
+    }
+
     async function loadCount() {
       try {
         const data = await requestLikes(root, visitorKey, "get");
@@ -576,10 +625,12 @@
         if (!parsed.ok) {
           if (parsed.missing) {
             setStatus("いまは投票できません");
+            await revealIllustration(false);
             button.disabled = true;
             return;
           }
           setStatus("読み込めませんでした");
+          await revealIllustration(false);
           return;
         }
 
@@ -587,9 +638,14 @@
         setStatus("");
         if (parsed.liked) {
           showThanked(false);
+          await revealIllustration(true);
+          return;
         }
+
+        await revealIllustration(false);
       } catch (_error) {
         setStatus("読み込めませんでした");
+        await revealIllustration(false);
       }
     }
 
