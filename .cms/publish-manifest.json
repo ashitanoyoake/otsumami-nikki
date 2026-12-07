@@ -1,15 +1,18 @@
 {
   "siteId": "otsumami-nikki",
   "managedPaths": [
+    "blog/なんだか最近….html",
     "blog/推しへの愛.html",
     "data/posts/2026-12-03-推しへの愛.md",
+    "data/posts/2026-12-07-なんだか最近….md",
     "data/posts/posts-index.json",
     "data/works/works-canonical.json",
     "data/works/works-index.json",
     "images/posts/050c3639.jpg",
     "images/posts/7a4d4319.jpg",
     "images/posts/970079a5.jpg",
+    "images/posts/ab942a03.jpg",
     "sitemap.xml"
   ],
-  "updatedAt": "2026-12-03T03:07:44.832Z"
+  "updatedAt": "2026-12-07T12:44:52.176Z"
 }
