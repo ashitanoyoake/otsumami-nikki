@@ -376,6 +376,13 @@ html.js .page-deco .deco-placeholder {
   max-width: 100%;
 }
 
+.home-mv-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 .home-mv-image {
   width: 100%;
   height: auto;
