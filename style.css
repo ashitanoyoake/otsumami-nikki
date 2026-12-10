@@ -184,6 +184,75 @@ a:hover {
   letter-spacing: 0.08em;
 }
 
+.footer-links {
+  margin: 0.85rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 0.4rem 0.35rem;
+  color: #bbbbbb;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.footer-links a:hover {
+  color: #999999;
+}
+
+.page-header:has(+ .privacy-body) {
+  margin-bottom: 1.75rem;
+}
+
+.privacy-page-header {
+  padding-top: 1.5rem;
+}
+
+.privacy-page-header .page-title {
+  border-bottom: var(--stitch);
+}
+
+.privacy-body {
+  margin: 0 auto 3rem;
+  max-width: 36em;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.privacy-body h2 {
+  margin: 2rem 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.privacy-body p {
+  margin: 0 0 1.1rem;
+}
+
+.privacy-body ul {
+  margin: 0 0 1.1rem;
+  padding-left: 1.25rem;
+}
+
+.privacy-body li {
+  margin: 0 0 0.45rem;
+}
+
+.privacy-body a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.privacy-body a:hover {
+  text-decoration: none;
+}
+
 
 /* ========================================
    レイアウト
@@ -2889,6 +2958,10 @@ a.work-detail__category:focus-visible {
   .contact-mail-link {
     font-size: 0.875rem;
     padding: 0.6rem 1.1rem;
+  }
+
+  .privacy-page-header {
+    padding-top: 1rem;
   }
 
   /* --- ヘッダー・ナビ --- */
