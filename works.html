@@ -3,6 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js): production host only -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      if (host !== "otsumaminikki.com" && host !== "www.otsumaminikki.com") {
+        return;
+      }
+      if (window.__otsumamiGa4Init) {
+        return;
+      }
+      window.__otsumamiGa4Init = true;
+
+      var loader = document.createElement("script");
+      loader.async = true;
+      loader.src = "https://www.googletagmanager.com/gtag/js?id=G-RC1REQEWG6";
+      document.head.appendChild(loader);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-RC1REQEWG6");
+    })();
+  </script>
   <title>お仕事・イラスト制作実績 | おつまみ日記！</title>
   <meta name="description" content="これまでに制作したPR漫画やイラストなどのお仕事をご紹介します。イラスト制作のご依頼をご検討中の方もぜひご覧ください。">
   <link rel="canonical" href="https://otsumaminikki.com/works.html">

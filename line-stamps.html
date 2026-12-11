@@ -3,6 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js): production host only -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      if (host !== "otsumaminikki.com" && host !== "www.otsumaminikki.com") {
+        return;
+      }
+      if (window.__otsumamiGa4Init) {
+        return;
+      }
+      window.__otsumamiGa4Init = true;
+
+      var loader = document.createElement("script");
+      loader.async = true;
+      loader.src = "https://www.googletagmanager.com/gtag/js?id=G-RC1REQEWG6";
+      document.head.appendChild(loader);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-RC1REQEWG6");
+    })();
+  </script>
   <title>LINEスタンプ | おつまみ日記！</title>
   <meta name="description" content="おつまみ日記！のオリジナルLINEスタンプをご紹介。「ツマミな日常」や「よく喋るベーコン」など、毎日の会話に使えるスタンプをお届けします。">
   <link rel="canonical" href="https://otsumaminikki.com/line-stamps.html">

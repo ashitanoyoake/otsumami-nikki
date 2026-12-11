@@ -3,6 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js): production host only -->
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      if (host !== "otsumaminikki.com" && host !== "www.otsumaminikki.com") {
+        return;
+      }
+      if (window.__otsumamiGa4Init) {
+        return;
+      }
+      window.__otsumamiGa4Init = true;
+
+      var loader = document.createElement("script");
+      loader.async = true;
+      loader.src = "https://www.googletagmanager.com/gtag/js?id=G-RC1REQEWG6";
+      document.head.appendChild(loader);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-RC1REQEWG6");
+    })();
+  </script>
   <title>ブログ | おつまみ日記！</title>
   <meta name="description" content="このブログでしか読めない特別な日常を記録中。日々の出来事や好きなもの、感じたことをイラストや文章で綴っています。">
   <link rel="canonical" href="https://otsumaminikki.com/blog.html">
