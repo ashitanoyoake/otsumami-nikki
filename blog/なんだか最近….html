@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      if (host !== "otsumaminikki.com" && host !== "www.otsumaminikki.com") {
+        return;
+      }
+
+      var loader = document.createElement("script");
+      loader.async = true;
+      loader.src = "https://www.googletagmanager.com/gtag/js?id=G-RC1REQEWG6";
+      document.head.appendChild(loader);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-RC1REQEWG6");
+    })();
+  </script>
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192x192.png">
@@ -108,13 +127,23 @@
         <ul class="blog-post-tags" hidden></ul>
         
       </header>
-      <div class="blog-post-body"><figure class="blog-post-figure"><img src="/images/posts/ab942a03.jpg" alt="本文画像" loading="lazy" decoding="async"></figure><p>なんだか最近憂鬱です⊂⌒っ´ω`)っ</p><p>理由は明確で、ちょうど今
+      <div class="blog-post-body"><figure class="blog-post-figure"><img src="/images/posts/ab942a03.jpg" alt="本文画像" loading="lazy" decoding="async"></figure><p>なんだか最近憂鬱です⊂⌒っ´ω`)っ
+
+理由は明確で、ちょうど今
 悪の手先みたいな仕事をしてるからです
-（どんなだよ）</p><p>仕事が憂鬱になると
+（どんなだよ）
+
+仕事が憂鬱になると
 ｢は〜絵だけで食べていけないかな〜｣
 と、絵を仕事にしている人に対して
-大変失礼なことを考えてしまいます。</p><p>絵を逃げ道にしようとしてるようじゃ
-ダメだよ〜ツマミ( ᴖ ̫ᴖ )</p><p>そんなツマミはもうしばらくは悪の手先です。</p></div>
+大変失礼なことを考えてしまいます。
+
+絵を逃げ道にしようとしてるようじゃ
+ダメだよ〜ツマミ( ᴖ ̫ᴖ )
+
+そんなツマミはもうしばらくは悪の手先です。
+
+</p></div>
       <div class="blog-post-like otsumami-like" hidden data-otsumami-like data-like-site-id="otsumami-nikki" data-like-subject-kind="post" data-like-subject-id="post-4a84bcd4-84cd-4852-be46-e1f13c602a26" data-like-endpoint="https://static-site-cms-publish-worker.ashitanoyoake-cms.workers.dev/public/likes" data-like-asset-base="/images/like"></div>
     </article>
   </main>

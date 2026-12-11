@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var host = window.location.hostname;
+      if (host !== "otsumaminikki.com" && host !== "www.otsumaminikki.com") {
+        return;
+      }
+
+      var loader = document.createElement("script");
+      loader.async = true;
+      loader.src = "https://www.googletagmanager.com/gtag/js?id=G-RC1REQEWG6";
+      document.head.appendChild(loader);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", "G-RC1REQEWG6");
+    })();
+  </script>
   <link rel="icon" href="/images/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192x192.png">
@@ -26,7 +45,7 @@
   <meta name="twitter:description" content="仕事終わりの夕方に 突然体に力が入らなくなることが 増えました( °_° ) 全身から汗が一気にぶわーっとでて 手が震えて力が出なくなり…… これって低血糖か？( ◜ω◝ ) と、とりあえずお菓子むさぼってます。 甘い系のお菓子はどら焼き…">
   <meta name="twitter:image" content="https://otsumaminikki.com/images/posts/050c3639.jpg">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://otsumaminikki.com/blog/%E3%81%AA%E3%82%93%E3%81%A7%E3%81%8B%E3%81%AA%EF%BC%9F.html"},"headline":"なんでかな？","description":"仕事終わりの夕方に 突然体に力が入らなくなることが 増えました( °_° ) 全身から汗が一気にぶわーっとでて 手が震えて力が出なくなり…… これって低血糖か？( ◜ω◝ ) と、とりあえずお菓子むさぼってます。 甘い系のお菓子はどら焼き…","url":"https://otsumaminikki.com/blog/%E3%81%AA%E3%82%93%E3%81%A7%E3%81%8B%E3%81%AA%EF%BC%9F.html","datePublished":"2026-12-10","dateModified":"2026-12-10T09:15:31.121Z","author":{"@type":"Person","@id":"https://otsumaminikki.com/#person","name":"ツマミ","url":"https://otsumaminikki.com/"},"isPartOf":{"@type":"WebSite","@id":"https://otsumaminikki.com/#website","name":"おつまみ日記！","url":"https://otsumaminikki.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","inLanguage":"ja","mainEntityOfPage":{"@type":"WebPage","@id":"https://otsumaminikki.com/blog/%E3%81%AA%E3%82%93%E3%81%A7%E3%81%8B%E3%81%AA%EF%BC%9F.html"},"headline":"なんでかな？","description":"仕事終わりの夕方に 突然体に力が入らなくなることが 増えました( °_° ) 全身から汗が一気にぶわーっとでて 手が震えて力が出なくなり…… これって低血糖か？( ◜ω◝ ) と、とりあえずお菓子むさぼってます。 甘い系のお菓子はどら焼き…","url":"https://otsumaminikki.com/blog/%E3%81%AA%E3%82%93%E3%81%A7%E3%81%8B%E3%81%AA%EF%BC%9F.html","datePublished":"2026-12-10","dateModified":"2026-12-10T09:15:51.274Z","author":{"@type":"Person","@id":"https://otsumaminikki.com/#person","name":"ツマミ","url":"https://otsumaminikki.com/"},"isPartOf":{"@type":"WebSite","@id":"https://otsumaminikki.com/#website","name":"おつまみ日記！","url":"https://otsumaminikki.com/"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
