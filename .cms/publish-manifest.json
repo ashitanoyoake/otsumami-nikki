@@ -1,6 +1,7 @@
 {
   "siteId": "otsumami-nikki",
   "managedPaths": [
+    "blog/トラウマに….html",
     "blog/なんだか最近….html",
     "blog/なんでかな？.html",
     "blog/今度こそ！.html",
@@ -9,17 +10,20 @@
     "data/posts/2026-12-07-なんだか最近….md",
     "data/posts/2026-12-10-なんでかな？.md",
     "data/posts/2026-12-17-今度こそ！.md",
+    "data/posts/2026-12-27-トラウマに….md",
     "data/posts/posts-index.json",
     "data/works/works-canonical.json",
     "data/works/works-index.json",
     "images/posts/050c3639.jpg",
     "images/posts/0838a39e.jpg",
+    "images/posts/13e988ba.jpg",
     "images/posts/43dae227.jpg",
+    "images/posts/6da2e6f2.jpg",
     "images/posts/7a4d4319.jpg",
     "images/posts/970079a5.jpg",
     "images/posts/ab942a03.jpg",
     "images/posts/d1bb4654.jpg",
     "sitemap.xml"
   ],
-  "updatedAt": "2026-12-16T23:13:02.704Z"
+  "updatedAt": "2026-12-26T07:21:01.019Z"
 }
